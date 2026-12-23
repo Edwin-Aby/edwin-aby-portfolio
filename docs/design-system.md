@@ -46,3 +46,5 @@ The one big moment is Home: the raft photograph develops, then scrolling pulls t
 ## Content and media rules
 
 `src/data/work.ts` remains the only source for project cards. Empty is the honest state until Edwin adds original projects. Any photo in `public/images/references/` is editorial research only; the Home photograph is `public/images/hero/raft.jpg`, a web-size copy of `cover.png` (original kept). Do not turn reference images into fake project examples.
+
+Photo series: a large first print, the words, then the rest in rows that keep every shape. Any photograph opens a full-screen viewer (a native dialog with a scroll-snap track) that works by swipe, arrow keys or buttons. Services shows each service beside a work that proves it, and its link fills in the service on the contact form.

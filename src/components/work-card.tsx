@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { MorphLink } from "@/components/morph-link";
 import { PreviewMedia } from "@/components/preview-media";
-import { mediaFor, type WorkItem } from "@/data/work";
+import { lengthOf, mediaFor, type WorkItem } from "@/data/work";
 
 export function WorkCard({ item }: { item: WorkItem }) {
   const [active, setActive] = useState(false);
@@ -14,7 +14,7 @@ export function WorkCard({ item }: { item: WorkItem }) {
       <div className="work-card-media" data-morph style={{ aspectRatio: item.ratio }}>
         <PreviewMedia poster={cover} preview={preview} alt={item.alt} active={active} sizes={wide ? "(max-width: 899px) 92vw, 50vw" : "(max-width: 899px) 46vw, 24vw"} />
       </div>
-      <div className="work-card-info"><h3>{item.title}</h3>{item.duration && <span>{item.duration}</span>}</div>
+      <div className="work-card-info"><h3>{item.title}</h3>{lengthOf(item) && <span>{lengthOf(item)}</span>}</div>
     </MorphLink>
   );
 }

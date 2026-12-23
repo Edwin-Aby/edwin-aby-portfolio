@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
-import { chapterOf, mediaFor, type WorkItem } from "@/data/work";
+import { chapterOf, lengthOf, mediaFor, type WorkItem } from "@/data/work";
 
 type Cell = { x: number; y: number; w: number; h: number };
 type Sheet = { width: number; height: number; cells: Cell[]; radius: number; zoom: number };
@@ -119,7 +119,7 @@ export function ContactSheet({ items, start, children }: { items: WorkItem[]; st
   const radius = sheet?.radius ?? 0, zoom = sheet?.zoom ?? 1;
   // On phones the lens stops at the edge of the sheet, but still shows the chosen frame.
   const keepIn = (value: number, size: number) => (sheet && sheet.width < 700 ? Math.min(size - radius, Math.max(radius, value)) : value) - radius;
-  const loupeX = useTransform(eyeX, (value) => keepIn(value, sheet?.width ?? 0)), loupeY = useTransform(eyeY, (value) => keepIn(value, sheet?.height ?? 0));
+  const loupeX = useTransform(eyeX, (value) => keepIn(value, sheet?.width ?? 0)), loupeY = useTransform(eyeY, (value) => Math.min(keepIn(value, sheet?.height ?? 0), (sheet?.height ?? 0) - radius * 2 + 12)); // stays clear of the title below
   const insideX = useTransform(eyeX, (value) => radius - value * zoom), insideY = useTransform(eyeY, (value) => radius - value * zoom);
 
   const lookAt = useCallback((index: number) => {
@@ -209,7 +209,7 @@ export function ContactSheet({ items, start, children }: { items: WorkItem[]; st
         <div className="sheet-caption" data-visible={settled}>
           <Link href={`/work/${current.slug}`} tabIndex={settled ? 0 : -1}>
             <strong key={current.slug}>{current.title}</strong>
-            <span>{chapterOf(current).label}{current.duration ? `, ${current.duration}` : ""}</span>
+            <span>{chapterOf(current).label}{lengthOf(current) ? `, ${lengthOf(current)}` : ""}</span>
             <ArrowUpRight size={22} aria-hidden="true" />
           </Link>
           <button type="button" onClick={() => { setTouring(!touring); setHeld(false); }} tabIndex={settled ? 0 : -1} aria-label={touring ? "Stop the loupe moving by itself" : "Let the loupe move by itself"}>{touring ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}</button>

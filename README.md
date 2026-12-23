@@ -25,10 +25,14 @@ Open http://localhost:3000. Use `npm run typecheck` for TypeScript validation an
 
 ## Add a video or photograph
 
+**Photographs.** Run `python scripts/make-photos.py SLUG first.jpg second.jpg ...` (needs Pillow). It writes `public/photos/SLUG/01.jpg` onwards and the thumbnail, without hidden camera or location data. Then add a `series(...)` entry to `src/data/work.ts` with each shape and an honest `alt`; the first photograph is the cover.
+
+**Videos.**
+
 1. Put the original video in `public/videos/` (kept on this PC only) and add a line for it in `scripts/make-media.py`: slug, file name, cover time and preview start in seconds.
 2. Run `python scripts/make-media.py`. It makes the web copy, cover, thumbnail and silent five-second preview, all named after the slug. The script is kept off the public repo because it lists original file names.
-3. Add the work to `src/data/work.ts`: title, chapter, shape (`ratio`), running time, an honest description and an `alt`. Photographs use `image` instead of the video files.
-4. `featured: true` shows it in the short strip on Home. Up to three share the width; with more, scrolling pulls the strip sideways.
+3. Add the work to `src/data/work.ts`: title, chapter, shape (`ratio`), running time, an honest description and an `alt`.
+4. `featured: true` shows it in the short strip on Home. When they are wider than the screen, scrolling pulls the strip sideways.
 
 The seven chapters and the order of the Work page live in the same file. Descriptions state only what the film shows. Do not invent names, clients, credits, dates or results. Full videos never autoplay.
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type FocusEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
 import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { MorphLink } from "@/components/morph-link";
@@ -75,7 +75,7 @@ export function ContactStrip({ items }: { items: WorkItem[] }) {
             {items.map((item, index) => {
               const on = index === selected;
               return (
-                <li key={item.slug} className={`strip-frame strip-frame--${item.ratio > 1 ? "wide" : "tall"}`} data-selected={on} onPointerEnter={(event) => { if (event.pointerType === "mouse") setSelected(index); }} onFocus={(event) => onFocus(event, index)}>
+                <li key={item.slug} className="strip-frame" style={{ "--ratio": item.ratio } as CSSProperties} data-selected={on} onPointerEnter={(event) => { if (event.pointerType === "mouse") setSelected(index); }} onFocus={(event) => onFocus(event, index)}>
                   <MorphLink href={`/work/${item.slug}`} draggable={false}>
                     <span className="strip-print">
                       <span className="strip-image" data-morph><PreviewMedia poster={mediaFor(item).cover} preview={mediaFor(item).preview} alt={item.alt} active={on && inView} sizes="(max-width: 899px) 70vw, 40vw" /></span>

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { MorphLink } from "@/components/morph-link";
 import { PhotoGallery } from "@/components/photo-gallery";
-import { chapterOf, mediaFor, work } from "@/data/work";
+import { chapterOf, lengthOf, mediaFor, work } from "@/data/work";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,25 +27,28 @@ export default async function ProjectPage({ params }: Props) {
   const chapter = chapterOf(item);
   const { cover, video } = mediaFor(item);
 
+  const copy = (
+    <div className="project-copy">
+      <Link className="arrow-link" href="/work"><ArrowLeft size={18} aria-hidden="true" /> All work</Link>
+      <h1>{item.title}</h1>
+      <p>{item.description}</p>
+      <dl>
+        <div><dt>Chapter</dt><dd><Link href={`/work?filter=${chapter.id}`}>{chapter.label}</Link></dd></div>
+        {lengthOf(item) && <div><dt>{item.photos ? "Series" : "Length"}</dt><dd>{lengthOf(item)}</dd></div>}
+        {item.credits?.map((credit) => <div key={`${credit.role}-${credit.name}`}><dt>{credit.role}</dt><dd>{credit.name}</dd></div>)}
+      </dl>
+      <Link className="solid-link" href="/contact">Make something like this <ArrowUpRight size={18} aria-hidden="true" /></Link>
+    </div>
+  );
+
   return (
-    <article className={`project project--${item.ratio < 1 ? "tall" : "wide"}`}>
-      <div className="project-media" style={{ "--ratio": item.ratio } as React.CSSProperties}>
-        {video
-          ? <video controls playsInline preload="none" poster={cover} aria-label={`${item.title} video`}><source src={video} type="video/mp4" />Your browser does not support embedded video.</video>
-          : <div className="project-still"><Image src={cover} alt={item.alt} fill priority sizes="(max-width: 899px) 92vw, 80vw" /></div>}
-      </div>
-      <div className="project-copy">
-        <Link className="arrow-link" href="/work"><ArrowLeft size={18} aria-hidden="true" /> All work</Link>
-        <h1>{item.title}</h1>
-        <p>{item.description}</p>
-        <dl>
-          <div><dt>Chapter</dt><dd><Link href={`/work?filter=${chapter.id}`}>{chapter.label}</Link></dd></div>
-          {item.duration && <div><dt>Length</dt><dd>{item.duration}</dd></div>}
-          {item.credits?.map((credit) => <div key={`${credit.role}-${credit.name}`}><dt>{credit.role}</dt><dd>{credit.name}</dd></div>)}
-        </dl>
-        <Link className="solid-link" href="/contact">Make something like this <ArrowUpRight size={18} aria-hidden="true" /></Link>
-      </div>
-      {item.gallery?.length ? <div className="project-photos"><PhotoGallery images={item.gallery} title={item.title} /></div> : null}
+    <article className={`project project--${item.ratio <= 1 ? "tall" : "wide"}`}>
+      {item.photos ? <PhotoGallery photos={item.photos} title={item.title}>{copy}</PhotoGallery> : <>
+        <div className="project-media" style={{ "--ratio": item.ratio } as React.CSSProperties}>
+          <video controls playsInline preload="none" poster={cover} aria-label={`${item.title} video`}><source src={video} type="video/mp4" />Your browser does not support embedded video.</video>
+        </div>
+        {copy}
+      </>}
       <MorphLink className="project-next" href={`/work/${next.slug}`}>
         <span className="project-next-image" data-morph><Image src={mediaFor(next).cover} alt="" fill sizes="100vw" /></span>
         <span>Next{next.chapter === item.chapter ? "" : `, ${chapterOf(next).label}`}</span><strong>{next.title}</strong><ArrowRight aria-hidden="true" />

@@ -1,16 +1,16 @@
 export const chapters = [
+  { id: "photography", label: "Photography", intro: "Doors, streets, wings and engines, held still." },
   { id: "homes", label: "Homes & Interiors", intro: "Houses, rooms and the light that moves through them." },
   { id: "showrooms", label: "Showrooms & Brands", intro: "Spaces built to sell something, filmed so you want to walk in." },
   { id: "people", label: "People & Voices", intro: "One person, one thought, straight to the lens." },
   { id: "films", label: "Teasers & Short Films", intro: "Small stories with a build-up and a payoff." },
   { id: "campus", label: "Campus", intro: "Workshops, races, robes and the noise around them." },
   { id: "mun", label: "Model UN", intro: "Conferences, campaigns and the people behind the placards." },
-  { id: "photography", label: "Photography", intro: "Held still." },
 ] as const;
 export type ChapterId = typeof chapters[number]["id"];
 export const chapterOf = (item: WorkItem) => chapters.find((chapter) => chapter.id === item.chapter)!;
 
-export type GalleryImage = { src: string; alt: string };
+export type Photo = { src: string; alt: string; /** Width divided by height. */ ratio: number };
 export type WorkItem = {
   slug: string;
   title: string;
@@ -19,19 +19,18 @@ export type WorkItem = {
   ratio: number;
   /** Running time. Leave out for photographs. */
   duration?: string;
-  /** Photographs only. Videos use the files named after their slug (see mediaFor). */
-  image?: string;
+  /** Photographs only; the first one is the cover. Videos use the files named after their slug (see mediaFor). */
+  photos?: Photo[];
   /** Shown in the short strip on Home. */
   featured?: boolean;
   description: string;
   alt: string;
   credits?: { role: string; name: string }[];
-  gallery?: GalleryImage[];
 };
 
 /** Every video has four files, all named after its slug. `scripts/make-media.py` creates them from the original. */
 export function mediaFor(item: WorkItem) {
-  if (item.image) return { cover: item.image, thumb: `/video-thumbs/${item.slug}.webp` };
+  if (item.photos) return { cover: item.photos[0].src, thumb: `/video-thumbs/${item.slug}.webp` };
   return {
     cover: `/video-covers/${item.slug}.jpg`,
     thumb: `/video-thumbs/${item.slug}.webp`,
@@ -40,11 +39,90 @@ export function mediaFor(item: WorkItem) {
   };
 }
 
+/** "0:47" for a film, "12 photos" for a series. */
+export const lengthOf = (item: WorkItem) => item.duration ?? (item.photos && item.photos.length > 1 ? `${item.photos.length} photos` : undefined);
+
+/** A series made with `scripts/make-photos.py`: public/photos/<slug>/01.jpg, 02.jpg and so on. */
+function series(slug: string, photos: [ratio: number, alt: string][]): Pick<WorkItem, "slug" | "ratio" | "alt" | "photos"> {
+  return { slug, ratio: photos[0][0], alt: photos[0][1], photos: photos.map(([ratio, alt], index) => ({ ratio, alt, src: `/photos/${slug}/${String(index + 1).padStart(2, "0")}.jpg` })) };
+}
+
 const TALL = 9 / 16;
 const WIDE = 16 / 9;
 
 // Titles and descriptions state only what the films themselves show. Order here is the order on the Work page.
 export const work: WorkItem[] = [
+  // Photography
+  { title: "Fort Kochi / Doors and Walls", chapter: "photography", featured: true, description: "Old doors, painted walls and tiled roofs along the streets of Fort Kochi.", credits: [{ role: "Camera", name: "Nikon" }], ...series("fort-kochi-doors-and-walls", [
+    [1, "Two painted birds on a worn yellow wall, either side of an old wooden door."],
+    [1, "A dark timber gate beside an arched window in an ochre wall."],
+    [1, "Three blue doors under faded yellow arches."],
+    [1, "A slate-blue double door in a white wall, with green leaves beside it."],
+    [1, "A white door and a small tiled roof on a bright red wall."],
+    [1, "An open doorway in a red café wall, with a painting of a coffee cup outside."],
+    [1, "A paved lane between old shops, leading to a clock tower."],
+    [1, "Pink bougainvillea climbing past a clock on a cream building."],
+    [1, "A square clock face on a white wall under a tiled roof."],
+    [1, "Two painted figures running across a pale wall beside a wooden door."],
+    [1, "A green gate with a small arched opening on to a garden."],
+    [1, "A white shopfront with black shutters, a tiled canopy and an arched shelf."],
+  ]) },
+  { title: "Fort Kochi / People", chapter: "photography", description: "What makes a place great is the people there. Unposed moments from the beach and the streets.", ...series("fort-kochi-people", [
+    [3 / 2, "A couple on a bench facing the sea while someone walks along the shore."],
+    [4 / 5, "Two people sharing one bicycle, seen from behind, on a street of small shops."],
+    [4 / 5, "A photographer resting on a green bench in front of a mural."],
+    [3 / 2, "Three silhouettes walking at the edge of the waves."],
+    [3 / 2, "Three friends talking on a ledge among tree roots."],
+    [4 / 5, "A visitor browsing a row of street stalls."],
+    [4 / 5, "A traveller laughing outside a café."],
+    [4 / 3, "A man with a camera in front of a bright yellow wall and an arched window."],
+    [3 / 2, "Someone sitting alone on dark, wet sand."],
+  ]) },
+  { title: "Fort Kochi / Evening Light", chapter: "photography", description: "Different shades, same peace. One shoreline as the sky goes from gold to violet.", ...series("fort-kochi-evening-light", [
+    [1, "A Chinese fishing net in silhouette against a gold and grey sunset."],
+    [1, "A passenger boat in silhouette crossing bright evening water."],
+    [1, "A pink and violet sky over dark waves, with a ship on the horizon."],
+    [1, "Birds scattered across a pale pink sky."],
+    [1, "A violet evening over still water, with harbour lights in the distance."],
+  ]) },
+  { title: "Fortuner / Drawn in Light", chapter: "photography", featured: true, description: "A 2011 Toyota Fortuner, light-painted at night with a long exposure.", credits: [{ role: "Camera", name: "Nikon D5600" }], ...series("fortuner-drawn-in-light", [
+    [1439 / 986, "A white Toyota Fortuner at night with a ribbon of white light drawn behind it."],
+    [2880 / 986, "The front of a white Fortuner, with waves of light sweeping out on both sides."],
+  ]) },
+  { title: "Mostra d’Auto / Car Show", chapter: "photography", description: "Paint, metal and red carpet at Mostra d’Auto, an MEC car show.", credits: [{ role: "Camera", name: "OnePlus phone" }], ...series("mostra-d-auto", [
+    [1, "A deep red BMW reflecting the drapes above it."],
+    [1, "A red sports car and a painted pink one under coloured drapes."],
+    [1, "An orange multi-spoke wheel on a dark car."],
+    [1, "The yellow headlamp and white wheel of a classic yellow car."],
+    [1, "The front of a bright yellow BMW."],
+  ]) },
+  { title: "Hidden in Plain Sight / Macro", chapter: "photography", description: "Small lives and small weather, close enough to notice.", ...series("hidden-in-plain-sight", [
+    [3 / 4, "An orange spider hanging among fine green stems."],
+    [16 / 9, "A slender insect lit from behind as it feeds on a dark, wet surface."],
+    [3 / 4, "A green and gold fly resting on a pale wall."],
+    [3 / 4, "A drop of water on the tip of a twig, holding an upside-down garden."],
+    [3 / 4, "Rain beading along a broad green leaf."],
+  ]) },
+  { title: "Nature’s Finest / Flowers", chapter: "photography", description: "A few of nature’s finest, all photographed on a phone.", credits: [{ role: "Camera", name: "Nothing Phone (3a) Pro" }], ...series("natures-finest", [
+    [1, "A pink and white striped lily, fully open."],
+    [1, "A small dark bee inside an orange flower."],
+    [1, "A single daisy held between two fingers."],
+    [1, "A deep pink rose in full bloom."],
+    [1, "A desert rose with pink-edged petals."],
+    [1, "Peach chrysanthemums against red earth."],
+  ]) },
+  { title: "From a Distance / Street Portraits", chapter: "photography", description: "Long-distance portraits from everyday streets, photographed on a phone.", credits: [{ role: "Camera", name: "Nothing Phone (3a) Pro" }], ...series("street-from-a-distance", [
+    [1, "A man in a blue shirt looking in through a car window."],
+    [1, "A woman in a red and gold sari with flowers in her hair, looking down at a small fan."],
+    [1, "A delivery rider in orange among parked motorcycles."],
+    [1, "A white-haired man in a pink shirt, seen over the roof of a car."],
+    [1, "Three men resting on a kerb."],
+  ]) },
+  { title: "St. Chavara / Silhouette", chapter: "photography", description: "The statue of St. Chavara at Rajagiri, with the evening sun in its hands.", ...series("st-chavara-silhouette", [
+    [1151 / 1440, "A statue in silhouette, its hands around the evening sun."],
+  ]) },
+  { slug: "raft-black-and-white", title: "Raft / Black and White", chapter: "photography", ratio: 2560 / 1707, photos: [{ src: "/images/hero/raft.jpg", ratio: 2560 / 1707, alt: "A person paddling a bamboo raft across bright water, framed by dark leaves." }], description: "A person paddles a bamboo raft across bright water, seen through dark leaves.", credits: [{ role: "Camera", name: "Nothing Phone (3a) Pro" }], alt: "A person paddling a bamboo raft across bright water, framed by dark leaves." },
+
   // Homes & Interiors
   { slug: "psb-architects-thrissur-exterior", title: "PSB Architects / Thrissur House", chapter: "homes", ratio: TALL, duration: "0:47", featured: true, description: "A walk through a house in Thrissur by PSB Architects, from the gate and staircase to the kitchen and living room.", alt: "A woman walking down an open timber staircase in a bright house." },
   { slug: "kayaltheeram-valluvassery", title: "Kayaltheeram / Valluvassery", chapter: "homes", ratio: TALL, duration: "0:26", featured: true, description: "A house with a steep gabled roof beside the backwaters, filmed for Valluvassery Builders.", alt: "A boat on calm backwaters framed by palms and greenery." },
@@ -89,7 +167,4 @@ export const work: WorkItem[] = [
   { slug: "assisi-mun-closing", title: "Assisi MUN 2026 / Closing Film", chapter: "mun", ratio: 3840 / 2140, duration: "1:09", description: "Looking back on Assisi MUN 2026 at its closing.", alt: "Organisers on stage beside an Assisi MUN banner." },
   { slug: "sket-mun-camp-2026", title: "SKET MUN Camp 2026", chapter: "mun", ratio: TALL, duration: "0:44", description: "Learning to debate around one long table at the SKET MUN Camp.", alt: "Students with country placards around a long conference table." },
   { slug: "model-un-france-argentina", title: "Model UN / France v Argentina", chapter: "mun", ratio: WIDE, duration: "0:19", description: "Two delegates, one World Cup argument.", alt: "Two delegates holding France and Argentina placards in front of a red curtain." },
-
-  // Photography
-  { slug: "raft-black-and-white", title: "Raft / Black and White", chapter: "photography", ratio: 2560 / 1707, image: "/images/hero/raft.jpg", description: "A person paddles a bamboo raft across bright water, seen through dark leaves.", alt: "A person paddling a bamboo raft across bright water, framed by dark leaves." },
 ];

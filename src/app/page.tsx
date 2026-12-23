@@ -14,6 +14,19 @@ const waysIn: WayIn[] = [
   { name: "Stories", detail: "A creative eye, a technical mind.", href: "/about", image: site.profilePortrait, alt: "" },
 ];
 
+// People and places named in the work itself, each linked to a piece that shows them.
+const names = [
+  ["PSB Architects", "psb-architects-thrissur-exterior"], ["Valluvassery Builders", "kayaltheeram-valluvassery"], ["Concepts Design Studio", "concepts-maradu-house"],
+  ["GoExotic", "goexotic-unvault-lab-reel"], ["Unvault", "goexotic-design-challenge-1"], ["Acero", "acero-kitchens-wardrobes"], ["Ahanas", "ahanas-ranch-villa"],
+  ["Likhith & Elna Concepts", "skyline-legend-living"], ["Uplivo", "uplivo-portrait-reel"], ["YMI", "ymi-office-bearers"], ["Overdrive Racing", "overdrive-racing-team-film"],
+  ["MUNIC", "munic-2025"], ["Assisi MUN", "assisi-mun-2025"],
+];
+
+const person = {
+  "@context": "https://schema.org", "@type": "Person", name: "Edwin Aby", url: site.url, jobTitle: ["Photographer", "Videographer", "Video editor"],
+  image: `${site.url}${site.profilePortrait}`, sameAs: site.socials.map((social) => social.href),
+};
+
 // Wide frames spread between tall ones, with the opening photograph in the middle of the sheet.
 const opening = "raft-black-and-white";
 const wide = work.filter((item) => item.ratio > 1 && item.slug !== opening);
@@ -23,6 +36,7 @@ mixed.splice(Math.round(mixed.length / 2), 0, work.find((item) => item.slug === 
 
 export default function Home() {
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
     <ContactSheet items={mixed} start={opening}>
         <h1 id="home-title"><span><span>Edwin</span></span> <span><span><i>Aby</i></span></span></h1>
         <div className="hero-line">
@@ -32,6 +46,10 @@ export default function Home() {
         </div>
     </ContactSheet>
     <ContactStrip items={work.filter((item) => item.featured)} />
+    <section className="names" aria-labelledby="names-title">
+      <h2 id="names-title">Names in <i>the frame.</i></h2>
+      <ul>{names.map(([name, slug]) => <li key={name}><Link href={`/work/${slug}`}>{name}</Link></li>)}</ul>
+    </section>
     <section className="ways-section" aria-labelledby="ways-title">
       <h2 id="ways-title">Three ways into a <i>story.</i></h2>
       <WaysIn items={waysIn} />

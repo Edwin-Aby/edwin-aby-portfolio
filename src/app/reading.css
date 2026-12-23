@@ -55,12 +55,6 @@ body{font:400 17px/1.6 var(--sans);letter-spacing:0}
 /* Services */
 .services-intro{display:block}
 .services-intro p{max-width:58ch;color:#d0cdc3;font:400 19px/1.6 var(--sans)}
-.service-row{grid-template-columns:1fr minmax(220px,.5fr);gap:20px clamp(24px,6vw,88px);padding:34px 0}
-.service-main h2{margin:0 0 10px;font-size:clamp(28px,3vw,42px)}
-.service-main p,.service-audience p{color:#d0cdc3!important;font:400 17px/1.6 var(--sans)}
-.service-audience{padding:0;border:0}
-.service-audience strong{color:var(--paper);font-weight:600}
-.service-audience>a{width:46px;height:46px}
 
 /* Contact */
 .form-intro p,.contact-direct>p{color:#d0cdc3;font:400 17px/1.6 var(--sans)}
@@ -107,9 +101,6 @@ body{font:400 17px/1.6 var(--sans);letter-spacing:0}
   .cv dl>div{grid-template-columns:1fr}
   .cv-top ul{flex-direction:column}
   .cv-actions>*{flex:1 1 auto;justify-content:center}
-  .service-row{grid-template-columns:1fr;gap:14px}
-  .service-audience{grid-column:auto}
-  .service-audience>a{position:static;margin-top:12px}
   .experience-group>summary{grid-template-columns:minmax(0,1fr) auto 14px;gap:14px}
   .page-title{font-size:clamp(52px,15.5vw,84px)}
 }
