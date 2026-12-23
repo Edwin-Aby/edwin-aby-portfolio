@@ -8,7 +8,7 @@
 
 | Direction | Composition and palette | Strength | Limitation |
 |---|---|---|---|
-| **Contact Sheet / Darkroom Red** *(selected)* | Ink, warm paper and one safelight vermilion; an oversized name over a credited monochrome Kerala monsoon reference; the tagline becomes three navigable modes. | Belongs to photographic practice, lets real work replace slots naturally, and connects visual work with technical thinking. | It will become much more persuasive when Edwin supplies his own images. |
+| **Contact Sheet / Darkroom Red** *(selected)* | Ink, warm paper and one safelight vermilion; an oversized name over a monochrome photograph of a raft; the tagline becomes three navigable modes. | Belongs to photographic practice, lets real work replace slots naturally, and connects visual work with technical thinking. | It will become much more persuasive when Edwin supplies his own images. |
 | **Monsoon Ledger** | Pale mineral paper, weather-led photo essays, serif captions and red annotations. | Anchors the identity in a real local landscape and suits still photography. | Risks making the whole brand about weather when Edwin’s practice is broader. |
 | **Edit Suite / Signal** | Dark compact technical typography, horizontal sequences, muted green and signal red. | Makes the creative/technical combination explicit and suits filmmaking. | Can read as a software interface and subordinate the emotion in the work. |
 
@@ -24,7 +24,7 @@ Across the researched photographer and filmmaker portfolios (Andy Whitlatch, Nic
 
 - **Remove:** Night Orchid’s plum/lilac/persimmon combination; angular geometric placeholder illustration; thin decorative boxes around each image; repeated mono labels; the generic split name-and-image hero; repeated soft reveal motion.
 - **Retain:** App Router and route foundations, empty work data collection, real CV facts with unconfirmed dates omitted, keyboard skip link, visible focus, reduced-motion behavior, responsive menu, local media slots, and Motion for React.
-- **Redesign:** Establish the portfolio as a photographic index; put a large honest landscape reference in the hero and label/credit it on-screen; reserve actual work area as contact-sheet frames; distinguish each page by purpose; concentrate animation on the photo arrival, staged scroll reveals, and responsive navigation.
+- **Redesign:** Establish the portfolio as a photographic index; put one large photograph in the hero; reserve actual work area as contact-sheet frames; distinguish each page by purpose; concentrate animation on the photo arrival, staged scroll reveals, and responsive navigation.
 
 ## Tokens
 
@@ -37,12 +37,12 @@ Across the researched photographer and filmmaker portfolios (Andy Whitlatch, Nic
 | Safelight | `#ef4d36` | Navigation, links, index and emphasis |
 | Quiet ink | `#9c9a92` | Metadata and secondary notes |
 
-Typography uses the local system stack: Bodoni MT/Didot/Times for display; Arial/Helvetica for body; Courier New for index metadata. No external font request or paid font is made.
+Typography: Bodoni Moda for display (open licence, self-hosted through `next/font`, small optical size so thin strokes stay visible); Arial/Helvetica for body and labels. Browsers make no external font request and no paid font is used. New shared styles live in `src/app/studio.css`, loaded after `globals.css`.
 
 ## Motion and access
 
-Motion is used for a single slow hero-image settle, directional link feedback, one-time section reveals, and the existing route transition. Reduced-motion preferences remove movement. Hover-only interaction is limited to pointer devices. Navigation is keyboard operable, controls are labeled, and the mobile menu has explicit open/close state. There is no custom cursor, Lenis, scroll hijack, autoplay video, or paid plugin.
+The one big moment is the Home photograph developing like a print: black, red safelight, full image. Elsewhere a red pencil ring marks the selected frame, silent previews play in it, filters rearrange smoothly, and pages fade in quickly. Reduced-motion preferences remove movement. Hover-only interaction is limited to pointer devices. Navigation is keyboard operable, controls are labeled, and the mobile menu has explicit open/close state. There is no custom cursor, Lenis, scroll hijack or paid plugin. Full videos never autoplay; only the silent previews do, and they are off with reduced motion or data saver.
 
 ## Content and media rules
 
-`src/data/work.ts` remains the only source for project cards. Empty is the honest state until Edwin adds original projects. Any photo in `public/images/references/` is editorial research only; the homepage Kerala monsoon photo is labeled on the image and credited in the footer. Replace it with an original hero photo when supplied. Do not turn reference images into fake project examples.
+`src/data/work.ts` remains the only source for project cards. Empty is the honest state until Edwin adds original projects. Any photo in `public/images/references/` is editorial research only; the Home photograph is `public/images/hero/raft.jpg`, a web-size copy of `cover.png` (original kept). Do not turn reference images into fake project examples.

@@ -5,3 +5,23 @@ out/
 *.tsbuildinfo
 .env*
 !.env.example
+
+# Original videos stay on this PC only (too big for GitHub, some not cleared for public use).
+# The site uses the small copies in public/video-web.
+public/films/*
+!public/films/posters/
+public/videos/*
+!public/videos/.gitkeep
+!public/videos/GOEXOTICO Reel_01 - Unvault Lab Final.mp4
+
+# Review notes that show or name videos not chosen for the site. This repo is public, so they stay on this PC.
+docs/video-inventory.csv
+docs/video-review-contact-sheet.jpg
+docs/video-audit.md
+
+# Full-size original of the raft photo. The site uses public/images/hero/raft.jpg.
+public/images/hero/cover.png
+public/images/references/cover.png
+
+# Earlier single-page draft, not part of the site.
+edwin_aby_portfolio_aistudio.html

@@ -1,20 +1,21 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowUpRight, Play } from "lucide-react";
-import type { WorkAspectRatio, WorkItem } from "@/data/work";
+import { useState } from "react";
 import { MediaSlot } from "@/components/media-slot";
+import { PreviewMedia } from "@/components/preview-media";
+import { previewFor, type WorkItem } from "@/data/work";
 
-function defaultAspect(item: WorkItem, index: number): WorkAspectRatio {
-  return item.aspectRatio ?? (item.kind === "Motion" ? "wide" : index % 3 === 0 ? "portrait" : "landscape");
-}
-
-export function WorkCard({ item, index = 0 }: { item: WorkItem; index?: number }) {
-  const moving = item.kind === "Motion";
-  const format = item.format ?? (item.category === "Reels" ? "Reel" : moving ? "Short-form Video" : "Photography");
+export function WorkCard({ item }: { item: WorkItem }) {
+  const [active, setActive] = useState(false);
+  const format = item.format ?? (item.kind === "Motion" ? "Video" : "Photography");
+  const cover = item.poster ?? item.image;
   return (
-    <Link className={`work-card work-card--${moving ? "motion" : "still"}`} href={`/work/${item.slug}`} aria-label={`View ${item.title}, ${item.category} ${format.toLowerCase()} project`}>
-      <MediaSlot label={`${item.category} / ${moving ? "VIDEO THUMBNAIL" : "PHOTOGRAPH"}`} image={item.image} poster={item.poster} alt={item.alt ?? item.title} className={`work-card-media work-card-media--${defaultAspect(item, index)}`} />
-      {moving && <span className="work-card-play" aria-hidden="true"><Play size={14} fill="currentColor" /></span>}
-      <div className="work-card-info"><div><span className="eyebrow">{item.category.toUpperCase()} / {format.toUpperCase()}{item.year ? ` / ${item.year}` : ""}</span><h3>{item.title}</h3>{item.role && <span className="work-card-role">{item.role}</span>}</div><ArrowUpRight aria-hidden="true" size={17} /></div>
+    <Link className="work-card" href={`/work/${item.slug}`} onPointerEnter={(event) => { if (event.pointerType === "mouse") setActive(true); }} onPointerLeave={() => setActive(false)} onFocus={(event) => setActive(event.target.matches(":focus-visible"))} onBlur={() => setActive(false)}>
+      <div className={`media-slot work-card-media work-card-media--${item.aspectRatio ?? "landscape"}`}>
+        {cover ? <PreviewMedia poster={cover} preview={previewFor(item)} alt={item.alt ?? ""} active={active} sizes="(max-width: 760px) 50vw, 60vw" /> : <MediaSlot label={item.category} />}
+      </div>
+      <div className="work-card-info"><h2>{item.title}</h2><span>{["Reels", "Videos", "Photography"].includes(item.category) ? format : `${item.category}, ${format.toLowerCase()}`}{item.year ? `, ${item.year}` : ""}</span></div>
     </Link>
   );
 }

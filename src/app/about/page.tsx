@@ -30,7 +30,7 @@ export default function AboutPage() {
         <Reveal>
           <span className="eyebrow">A PRACTICE IN TWO LANGUAGES</span>
           <h1 className="page-title">A way of<br /><em>seeing.</em></h1>
-          <p className="page-deck">I’m Edwin Aby — a photographer, videographer and editor, studying Computer Science and Business Systems at RSET.</p>
+          <p className="page-deck">I am Edwin Aby, a photographer, videographer and editor. I study Computer Science and Business Systems at RSET.</p>
         </Reveal>
         <Reveal className="about-portrait" kind="image">
           <MediaSlot label="ADD A PERSONAL PORTRAIT" image={site.profilePortrait} alt="Portrait of Edwin Aby" className="portrait-slot" />
@@ -44,9 +44,9 @@ export default function AboutPage() {
           <h2>A frame should<br />hold more than <em>what’s there.</em></h2>
         </Reveal>
         <Reveal className="about-point-copy">
-          <p>My creative practice grew alongside a technical education. Photography taught me to slow down and notice; video gave those observations movement, sound and sequence. I’m drawn to visual storytelling because the way something is framed can change how it is felt.</p>
-          <p>I’m especially interested in architecture and interiors — the relationship between structure, material, light and the people who use a space. Editing is where those details find their order.</p>
-          <p>At RSET, I study how systems work and how problems can be untangled. Through media teams, creative roles and Model United Nations, I’ve also found a shared interest in collaboration, communication and making ideas clear. These are different practices, but they feed the same curiosity.</p>
+          <p>At RSET, I study Computer Science and Business Systems. Outside class, I work with photography, video and editing.</p>
+          <p>I am drawn to architecture and interiors, and to the way material, light and use shape a space. Photography asks me to slow down. Video gives a scene duration and sound. Editing helps me choose which details belong together.</p>
+          <p>My creative and technical interests meet in how I solve problems: look closely, understand the parts, then decide what matters. Media teams and Model United Nations have given me ways to work with people and ideas.</p>
           <Link href="/work" className="text-link">STEP INTO THE WORK <ArrowUpRight size={15} /></Link>
         </Reveal>
       </section>
@@ -70,7 +70,7 @@ export default function AboutPage() {
           <span className="study-index">THE OTHER SIDE OF THE VIEWFINDER</span>
           <strong>{education.qualification}</strong>
           <span>{education.institution}</span>
-          <span>{education.status} · study dates to be confirmed</span>
+          <span>{education.status}</span>
           <div className="study-skills">{skills.technical.slice(1).map((skill) => <span key={skill}>{skill}</span>)}</div>
         </Reveal>
       </section>

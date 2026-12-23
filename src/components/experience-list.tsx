@@ -10,7 +10,7 @@ export function ExperienceList({ compact = false }: { compact?: boolean }) {
           <div className="experience-entry">
             <div className="experience-meta">
               <span className="experience-field">{item.engagement ?? item.field}</span>
-              <span className="experience-year">{item.year ?? "DATE TO CONFIRM"}</span>
+              {item.dateDisplay && <span className="experience-year">{item.dateDisplay}</span>}
             </div>
             <h2 className="experience-role">{item.role}</h2>
             <span className="experience-org">{item.organization}</span>

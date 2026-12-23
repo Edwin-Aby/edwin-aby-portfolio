@@ -28,8 +28,8 @@ Open http://localhost:3000. Use `npm run typecheck` for TypeScript validation an
 1. Add approved local media to `public/images/work/`, `public/films/posters/` or `public/videos/`.
 2. Add a `WorkItem` to `src/data/work.ts` with a unique slug, honest title/description and the detailed category (`Architecture`, `Interiors`, `Hospitality`, `Commercial`, `Reels` or `Videos`). Set `kind` to `Still` or `Motion`.
 3. Optionally add its Work collection (`Nature & Personal Work`), format (`Reel`, `Short-form Video`, `Personal Video`), aspect ratio, gallery images, role, credits and details.
-4. Use `image` for a still cover or `poster` for a video thumbnail. Add a descriptive `alt`. Videos use controls with `preload="none"`; they do not autoplay.
-5. Set `featured: true` only for work Edwin approves for Home. Work shows nine items at a time and adds more on request.
+4. Use `image` for a still cover or `poster` for a video thumbnail. Add a descriptive `alt`. Videos use controls with `preload="none"`; they do not autoplay. The one exception is a silent five-second clip shown on hover and in the Home strip; make one for each new video: `ffmpeg -ss 8 -i in.mp4 -t 5 -an -vf "scale=480:-2,fps=24" -c:v libx264 -pix_fmt yuv420p -crf 28 -movflags +faststart -map_metadata -1 public/video-previews/<slug>.mp4` (use `scale=854:-2` for landscape).
+5. Set `featured: true` only for work Edwin approves for Home. Up to three share the width; with more, scrolling pulls the Home strip sideways. Empty Work filters stay hidden until they have work.
 
 The filter definitions live beside the project data in `src/data/work.ts`. Empty states are deliberate until original work is supplied. Do not put temporary reference imagery in project data, or invent names, clients, credits, dates, outcomes or metrics. Original files are never renamed or compressed by this site.
 
@@ -44,6 +44,6 @@ Do not add a home address or birth details. The current email and WhatsApp conta
 
 ## Design, accessibility and hosting
 
-See [docs/design-system.md](docs/design-system.md) for the Contact Sheet / Darkroom Red tokens, typography and motion. The site uses local/system fonts, Next Image and the existing Motion for React setup. Navigation is keyboard operable, galleries have keyboard controls, and reduced-motion preferences are respected. There is no paid CMS, analytics, media host, external font API or paid plugin.
+See [docs/design-system.md](docs/design-system.md) for the Contact Sheet / Darkroom Red tokens, typography and motion. The site uses Bodoni Moda (downloaded at build time and served from this site) with system fonts, Next Image and the existing Motion for React setup. Navigation is keyboard operable, galleries have keyboard controls, and reduced-motion preferences are respected. There is no paid CMS, analytics, media host, external font API or paid plugin.
 
 The app can run on a free Vercel Hobby deployment. Cloudflare Pages requires a compatible Next.js adapter. Provider limits can change; check current terms before deploying. No deployment has been made as part of this work.

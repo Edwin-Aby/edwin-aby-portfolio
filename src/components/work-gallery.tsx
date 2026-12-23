@@ -1,40 +1,42 @@
 "use client";
+
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Reveal } from "@/components/reveal";
-import { MediaSlot } from "@/components/media-slot";
 import { WorkCard } from "@/components/work-card";
 import { matchesWorkFilter, workFilters, type WorkFilterId, type WorkItem } from "@/data/work";
 
-const pageSize = 9;
 export function WorkGallery({ items, initialFilter = "all" }: { items: WorkItem[]; initialFilter?: WorkFilterId }) {
   const [filter, setFilter] = useState<WorkFilterId>(initialFilter);
-  const [limit, setLimit] = useState(pageSize);
   const reduce = useReducedMotion();
-  const selectedFilter = workFilters.find((option) => option.id === filter) ?? workFilters[0];
-  const filteredItems = items.filter((item) => matchesWorkFilter(item, filter));
-  const visibleItems = filteredItems.slice(0, limit);
-  const transition = { duration: reduce ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] as const };
+  const count = (id: WorkFilterId) => items.filter((item) => matchesWorkFilter(item, id)).length;
+  // Empty categories stay hidden until there is work in them, unless a link opened one directly.
+  const options = workFilters.filter((option) => option.id === filter || count(option.id) > 0);
+  const selected = workFilters.find((option) => option.id === filter) ?? workFilters[0];
+  const visible = items.filter((item) => matchesWorkFilter(item, filter));
+  const transition = { duration: reduce ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] as const };
 
   function selectFilter(next: WorkFilterId) {
     setFilter(next);
-    setLimit(pageSize);
+    window.history.replaceState(null, "", next === "all" ? "/work" : `/work?filter=${next}`); // shareable link
   }
 
   return <>
-    <div className="gallery-toolbar" role="group" aria-label="Filter work by category">
-      {workFilters.map((option) => <button type="button" key={option.id} onClick={() => selectFilter(option.id)} aria-pressed={filter === option.id}><span>{option.label}</span><span className="filter-count">{items.filter((item) => matchesWorkFilter(item, option.id)).length}</span></button>)}
+    <div className="work-filters" role="group" aria-label="Filter work by category">
+      {options.map((option) => <button type="button" key={option.id} onClick={() => selectFilter(option.id)} aria-pressed={filter === option.id}>{option.label} <span>{count(option.id)}</span></button>)}
     </div>
-    <div className="gallery-results" aria-live="polite" aria-atomic="true">
-      <AnimatePresence mode="wait" initial={false}>
-        {visibleItems.length ? <motion.div key={`grid-${filter}`} className="work-grid listing-grid" initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -8 }} transition={transition}>
-          {visibleItems.map((item, index) => <motion.div key={item.slug} className={`work-grid-item work-grid-item--${item.kind.toLowerCase()}`} layout transition={transition}><Reveal><WorkCard item={item} index={index} /></Reveal></motion.div>)}
-        </motion.div> : <motion.div key={`empty-${filter}`} className={`gallery-empty gallery-empty--${filter}`} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -6 }} transition={transition}>
-          <MediaSlot label={selectedFilter.label.toUpperCase()} className="gallery-empty-image" />
-          <div className="gallery-empty-copy"><span className="eyebrow">{selectedFilter.label.toUpperCase()} / OPEN SPACE</span><h2>{selectedFilter.emptyTitle}</h2><p>{selectedFilter.emptyBody}</p><span className="gallery-empty-note">ORIGINAL WORK ONLY · NO STOCK PROJECTS</span></div>
-        </motion.div>}
-      </AnimatePresence>
-      {visibleItems.length > 0 && visibleItems.length < filteredItems.length && <div className="load-more-wrap"><button className="load-more" type="button" onClick={() => setLimit((current) => current + pageSize)}>LOAD MORE <span>{visibleItems.length} / {filteredItems.length}</span></button></div>}
-    </div>
+    <p className="sr-only" aria-live="polite">{`${visible.length} ${visible.length === 1 ? "project" : "projects"} in ${selected.label}`}</p>
+    {visible.length ? (
+      <ul className="work-wall">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {visible.map((item) => (
+            <motion.li key={item.slug} layout className={`work-wall-item work-wall-item--${item.aspectRatio ?? "landscape"}`} initial={{ opacity: 0, scale: reduce ? 1 : 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: reduce ? 1 : 0.96, transition: { duration: reduce ? 0 : 0.18 } }} transition={transition}>
+              <WorkCard item={item} />
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </ul>
+    ) : (
+      <div className="work-empty"><h2>{selected.emptyTitle}</h2><p>{selected.emptyBody}</p><button type="button" className="arrow-link" onClick={() => selectFilter("all")}>Show all work</button></div>
+    )}
   </>;
 }
