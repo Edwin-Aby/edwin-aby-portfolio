@@ -6,9 +6,8 @@ export function ExperienceGroups() {
       {experienceGroups.map((group, index) => (
         <details className="experience-group" key={group.name} open={index === 0}>
           <summary>
-            <span className="experience-group-index">{String(index + 1).padStart(2, "0")}</span>
             <span className="experience-group-title">{group.name}</span>
-            <span className="experience-group-count">{String(group.items.length).padStart(2, "0")} ENTRIES</span>
+            <span className="experience-group-count">{group.items.length} {group.items.length === 1 ? "role" : "roles"}</span>
           </summary>
           <ol className="experience-group-entries">
             {group.items.map((item) => (

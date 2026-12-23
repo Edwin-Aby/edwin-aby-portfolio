@@ -28,46 +28,41 @@ export default function AboutPage() {
     <article className="about-page">
       <section className="about-hero page-wrap">
         <Reveal>
-          <span className="eyebrow">A PRACTICE IN TWO LANGUAGES</span>
           <h1 className="page-title">A way of<br /><em>seeing.</em></h1>
           <p className="page-deck">I am Edwin Aby, a photographer, videographer and editor. I study Computer Science and Business Systems at RSET.</p>
         </Reveal>
         <Reveal className="about-portrait" kind="image">
           <MediaSlot label="ADD A PERSONAL PORTRAIT" image={site.profilePortrait} alt="Portrait of Edwin Aby" className="portrait-slot" />
-          <span className="portrait-caption">PERSONAL PORTRAIT · EDWIN ABY</span>
         </Reveal>
       </section>
 
       <section className="about-point-of-view page-wrap">
         <Reveal>
-          <span className="eyebrow">HOW I SEE</span>
           <h2>A frame should<br />hold more than <em>what’s there.</em></h2>
         </Reveal>
         <Reveal className="about-point-copy">
           <p>At RSET, I study Computer Science and Business Systems. Outside class, I work with photography, video and editing.</p>
           <p>I am drawn to architecture and interiors, and to the way material, light and use shape a space. Photography asks me to slow down. Video gives a scene duration and sound. Editing helps me choose which details belong together.</p>
           <p>My creative and technical interests meet in how I solve problems: look closely, understand the parts, then decide what matters. Media teams and Model United Nations have given me ways to work with people and ideas.</p>
-          <Link href="/work" className="text-link">STEP INTO THE WORK <ArrowUpRight size={15} /></Link>
+          <Link href="/work" className="text-link">See the work <ArrowUpRight size={15} /></Link>
         </Reveal>
       </section>
 
       <section className="about-observations">
         <div className="page-wrap">
-          <Reveal><span className="eyebrow">WHAT I RETURN TO</span><h2>Details that make<br />a place <em>feel specific.</em></h2></Reveal>
+          <Reveal><h2>Details that make<br />a place <em>feel specific.</em></h2></Reveal>
           <div className="observation-list">{observations.map((item, index) => (
-            <Reveal key={item} delay={index * 0.05}><div className="observation-row"><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p><span className="observation-mark" aria-hidden="true">↗</span></div></Reveal>
+            <Reveal key={item} delay={index * 0.05}><div className="observation-row"><p>{item}</p></div></Reveal>
           ))}</div>
         </div>
       </section>
 
       <section className="about-bridge page-wrap">
         <Reveal>
-          <span className="eyebrow">THE CREATIVE / TECHNICAL BRIDGE</span>
           <h2>Feeling has<br />a <em>structure.</em></h2>
           <p>Computer Science and Business Systems gives my creative work another lens: curiosity about tools and systems, and a habit of asking how an idea becomes real. The image and its story still lead.</p>
         </Reveal>
         <Reveal className="about-study">
-          <span className="study-index">THE OTHER SIDE OF THE VIEWFINDER</span>
           <strong>{education.qualification}</strong>
           <span>{education.institution}</span>
           <span>{education.status}</span>
@@ -76,21 +71,21 @@ export default function AboutPage() {
       </section>
 
       <section className="about-skills page-wrap">
-        <Reveal className="about-skills-heading"><span className="eyebrow">A GROWING PRACTICE</span><h2>Things I work<br /><em>with.</em></h2><p>Skills and interests gathered across image-making, study and collaborative work.</p></Reveal>
+        <Reveal className="about-skills-heading"><h2>Things I work<br /><em>with.</em></h2><p>Skills and interests gathered across image-making, study and collaborative work.</p></Reveal>
         <div className="about-skill-groups">{skillGroups.map((group, index) => (
           <Reveal className="about-skill-group" key={group.title} delay={index * 0.04}>
-            <span className="skill-label">{String(index + 1).padStart(2, "0")} / {group.title}</span>
+            <h3 className="skill-label">{group.title}</h3>
             <div className="skill-tags">{group.items.map((skill) => <span key={skill}>{skill}</span>)}</div>
           </Reveal>
         ))}
           <Reveal className="about-skill-group about-languages">
-            <span className="skill-label">06 / LANGUAGES</span>
+            <h3 className="skill-label">Languages</h3>
             <ul>{languages.map((language) => <li key={language.name}><strong>{language.name}</strong><span>{language.proficiency}</span></li>)}</ul>
           </Reveal>
         </div>
       </section>
 
-      <section className="about-practice-links page-wrap"><span className="eyebrow">FOLLOW A THREAD</span><Link href="/work?filter=moving-image">MOVING IMAGE <ArrowUpRight size={15} /></Link><Link href="/services">WAYS TO WORK TOGETHER <ArrowUpRight size={15} /></Link><Link href="/experience">THE TIMELINE <ArrowUpRight size={15} /></Link></section>
+      <section className="about-practice-links page-wrap"><Link href="/work?filter=films">Teasers and short films <ArrowUpRight size={15} /></Link><Link href="/services">Ways to work together <ArrowUpRight size={15} /></Link><Link href="/experience">Experience <ArrowUpRight size={15} /></Link></section>
     </article>
   );
 }

@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FocusEvent } from "react";
 import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
+import { MorphLink } from "@/components/morph-link";
 import { PreviewMedia } from "@/components/preview-media";
-import { previewFor, type WorkItem } from "@/data/work";
+import { chapterOf, mediaFor, type WorkItem } from "@/data/work";
 
 /**
  * The work as one strip of film. With a mouse, scrolling the page pulls the strip through;
@@ -66,7 +67,7 @@ export function ContactStrip({ items }: { items: WorkItem[] }) {
     <section ref={section} className={`strip${travel ? " strip--pinned" : ""}`} style={travel ? { height: `calc(100svh + ${travel}px)` } : undefined} aria-labelledby="strip-title">
       <div className="strip-stage">
         <header className="strip-head">
-          <h2 id="strip-title">The work, <i>frame by frame.</i></h2>
+          <h2 id="strip-title">Start <i>with these.</i></h2>
           <Link className="arrow-link" href="/work">See all work <ArrowUpRight size={18} aria-hidden="true" /></Link>
         </header>
         <div ref={viewport} className="strip-viewport" onScroll={(event) => { if (!travel) pick(event.currentTarget.scrollLeft, event.currentTarget.scrollWidth - event.currentTarget.clientWidth); }}>
@@ -74,16 +75,16 @@ export function ContactStrip({ items }: { items: WorkItem[] }) {
             {items.map((item, index) => {
               const on = index === selected;
               return (
-                <li key={item.slug} className={`strip-frame strip-frame--${item.aspectRatio === "landscape" ? "wide" : "tall"}`} data-selected={on} onPointerEnter={(event) => { if (event.pointerType === "mouse") setSelected(index); }} onFocus={(event) => onFocus(event, index)}>
-                  <Link href={`/work/${item.slug}`} draggable={false}>
+                <li key={item.slug} className={`strip-frame strip-frame--${item.ratio > 1 ? "wide" : "tall"}`} data-selected={on} onPointerEnter={(event) => { if (event.pointerType === "mouse") setSelected(index); }} onFocus={(event) => onFocus(event, index)}>
+                  <MorphLink href={`/work/${item.slug}`} draggable={false}>
                     <span className="strip-print">
-                      <span className="strip-image"><PreviewMedia poster={item.poster ?? item.image ?? ""} preview={previewFor(item)} alt={item.alt ?? ""} active={on && inView} sizes="(max-width: 899px) 70vw, 40vw" /></span>
+                      <span className="strip-image" data-morph><PreviewMedia poster={mediaFor(item).cover} preview={mediaFor(item).preview} alt={item.alt} active={on && inView} sizes="(max-width: 899px) 70vw, 40vw" /></span>
                       <svg className="pencil-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                         <path d="M60 2.5C28 .5 4 3 2.4 22c-1.3 20-1.2 45 .5 63 1 11 14 12.5 44 12.8 34 .4 49.5-1.5 50.7-14 1.6-20 1.4-46 .2-66C96.9 4.5 78 1.5 38 4.2" />
                       </svg>
                     </span>
-                    <span className="strip-caption"><strong>{item.title}</strong><span>{item.category}</span></span>
-                  </Link>
+                    <span className="strip-caption"><strong>{item.title}</strong><span>{chapterOf(item).label}</span></span>
+                  </MorphLink>
                 </li>
               );
             })}

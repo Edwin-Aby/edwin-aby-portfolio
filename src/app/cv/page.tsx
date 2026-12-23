@@ -3,49 +3,74 @@ import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/reveal";
-import { ExperienceList } from "@/components/experience-list";
 import { CvPrintButton } from "@/components/cv-print-button";
-import { education, languages, skills } from "@/data/experience";
+import { chronologicalExperience, education, languages, skills } from "@/data/experience";
 import { site } from "@/data/site";
 
-export const metadata: Metadata = { title: "Combined CV" };
+export const metadata: Metadata = { title: "CV", description: "Edwin Aby’s CV: photography, video, media leadership and technical study." };
 
-const cvSkillGroups = [
-  { label: "02 / CREATIVE PRACTICE", items: skills.creative },
-  { label: "03 / TECHNICAL PRACTICE", items: skills.technical },
-  { label: "04 / TOOLS & COLLABORATION", items: [...skills.tools, ...skills.professional] },
+const skillGroups = [
+  { label: "Creative", items: skills.creative },
+  { label: "Technical", items: skills.technical },
+  { label: "Software", items: skills.tools },
+  { label: "Working with people", items: skills.professional },
 ];
 
-export default function CvPage() {
-  const cvFile = path.join(process.cwd(), "public", site.cvPath.replace(/^\//, ""));
-  const hasDownload = existsSync(cvFile);
+const readable = (href: string) => href.replace(/^https:\/\/(www\.)?/, "");
 
+export default function CvPage() {
+  const hasDownload = existsSync(path.join(process.cwd(), "public", site.cvPath));
   return (
     <article className="cv-page page-wrap">
-      <Reveal className="cv-heading">
-        <span className="eyebrow">CREATIVE PRACTICE · TECHNICAL FOUNDATION</span>
-        <h1 className="page-title">Curriculum<br /><em>vitae.</em></h1>
-        <p className="page-deck">A concise professional record of visual practice, technical study and leadership.</p>
+      <header className="cv-intro">
+        <h1 className="page-title">Curriculum <em>vitae.</em></h1>
         <div className="cv-actions">
-          {hasDownload ? <a className="cv-download" href={site.cvPath} download><ArrowDownToLine size={15} /> DOWNLOAD THE PDF</a> : null}
+          {hasDownload && <a className="solid-link" href={site.cvPath} download>Download PDF <ArrowDownToLine size={18} aria-hidden="true" /></a>}
           <CvPrintButton />
         </div>
-      </Reveal>
+      </header>
 
-      <div className="cv-sheet">
-        <header className="cv-contact">
-          <div><h2>EDWIN ABY</h2><span>Photographer · Videographer · Video Editor</span><span>TEDxRSET Media &amp; Design Lead</span></div>
-          <div><a href={`mailto:${site.email}`}>{site.email}</a>{site.socials.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noreferrer">{social.label} <ArrowUpRight size={12} /></a>)}</div>
+      <div className="cv">
+        <header className="cv-top">
+          <h2>Edwin Aby</h2>
+          <p>Photographer, videographer and video editor. {chronologicalExperience.find((item) => item.id === "tedxrset")!.role} at TEDxRSET.</p>
+          <ul>
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a href={site.url}>{readable(site.url)}</a></li>
+            {site.socials.map((social) => <li key={social.label}><a href={social.href}>{readable(social.href)}</a></li>)}
+          </ul>
         </header>
 
-        <section className="cv-section"><span className="eyebrow">01 / EDUCATION</span><div><h3>{education.qualification}</h3><p>{education.institution} · {education.status}</p></div></section>
-        {cvSkillGroups.map((group) => <section className="cv-section" key={group.label}><span className="eyebrow">{group.label}</span><div className="cv-skill-list">{group.items.map((skill) => <span key={skill}>{skill}</span>)}</div></section>)}
-        <section className="cv-section cv-experience-section"><span className="eyebrow">05 / EXPERIENCE &amp; LEADERSHIP</span><ExperienceList compact /></section>
-        <section className="cv-section"><span className="eyebrow">06 / LANGUAGES</span><ul className="cv-languages">{languages.map((language) => <li key={language.name}><strong>{language.name}</strong><span>{language.proficiency}</span></li>)}</ul></section>
+        <section>
+          <h3>Education</h3>
+          <div className="cv-role"><h4>{education.qualification.replace(" - ", ", ")}</h4><p>{education.institution}</p></div>
+        </section>
+
+        <section>
+          <h3>Experience</h3>
+          <ol>
+            {chronologicalExperience.map((item) => (
+              <li className="cv-role" key={item.id}>
+                <h4>{item.role}</h4>
+                {item.dateDisplay && <span className="cv-date">{item.dateDisplay}</span>}
+                <p>{item.organization}{item.engagement ? `, ${item.engagement.toLowerCase()}` : ""}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section>
+          <h3>Skills</h3>
+          <dl>{skillGroups.map((group) => <div key={group.label}><dt>{group.label}</dt><dd>{group.items.join(", ")}</dd></div>)}</dl>
+        </section>
+
+        <section>
+          <h3>Languages</h3>
+          <dl>{languages.map((language) => <div key={language.name}><dt>{language.name}</dt><dd>{language.proficiency}</dd></div>)}</dl>
+        </section>
       </div>
 
-      <div className="cv-footnote"><Link href="/experience">VIEW THE FULL TIMELINE <ArrowUpRight size={14} /></Link></div>
+      <Link className="arrow-link cv-more" href="/experience">See the full experience page <ArrowUpRight size={18} aria-hidden="true" /></Link>
     </article>
   );
 }

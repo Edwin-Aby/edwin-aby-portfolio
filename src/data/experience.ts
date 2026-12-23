@@ -32,7 +32,8 @@ export const experience: ExperienceItem[] = [
   { id: "assisi-viswajyothi-2026", organization: "Assisi & Viswajyothi MUN", role: "Chair of Photography", field: "Leadership", group: "MUN & Extracurricular Experience", engagement: "Student leadership", dateDisplay: "2026", sortKey: 202600, skills: ["Photography", "Leadership"] },
 ];
 
-export const chronologicalExperience = [...experience].sort((a, b) => (b.sortKey ?? -Infinity) - (a.sortKey ?? -Infinity));
+// Newest first. TEDxRSET has no confirmed date yet; it leads because it is the role Edwin introduces himself with.
+export const chronologicalExperience = [...experience].sort((a, b) => (b.sortKey ?? 999999) - (a.sortKey ?? 999999));
 const experienceGroupOrder: ExperienceGroupName[] = ["Creative & Media Experience", "Internships & Professional Experience", "Leadership & Organisations", "MUN & Extracurricular Experience", "Technical & Campus Involvement"];
 export const experienceGroups = experienceGroupOrder.map((name) => ({ name, items: chronologicalExperience.filter((item) => item.group === name) })).filter((group) => group.items.length > 0);
 
@@ -43,7 +44,7 @@ export const education = {
 };
 
 export const skills = {
-  creative: ["Photography", "Videography", "Video editing", "Visual storytelling", "Architectural photography", "Portrait photography", "Commercial photography", "Photojournalism", "Graphic design", "Social media & content creation", "Event photography (historical experience)"],
+  creative: ["Photography", "Videography", "Video editing", "Visual storytelling", "Architectural photography", "Portrait photography", "Commercial photography", "Photojournalism", "Graphic design", "Social media & content creation", "Event photography"],
   technical: ["Computer Science", "Python", "C programming", "R", "MySQL", "Problem-solving", "Data presentation"],
   tools: ["Adobe Premiere Pro", "CapCut", "Adobe Lightroom", "Adobe Photoshop"],
   professional: ["Leadership", "Communication", "Documentation", "Marketing", "Social media", "Content creation", "Decision-making", "Collaboration"],

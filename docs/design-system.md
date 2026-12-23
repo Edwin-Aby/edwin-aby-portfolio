@@ -37,11 +37,11 @@ Across the researched photographer and filmmaker portfolios (Andy Whitlatch, Nic
 | Safelight | `#ef4d36` | Navigation, links, index and emphasis |
 | Quiet ink | `#9c9a92` | Metadata and secondary notes |
 
-Typography: Bodoni Moda for display (open licence, self-hosted through `next/font`, small optical size so thin strokes stay visible); Arial/Helvetica for body and labels. Browsers make no external font request and no paid font is used. New shared styles live in `src/app/studio.css`, loaded after `globals.css`.
+Typography: Bodoni Moda speaks in headlines only. Atkinson Hyperlegible Next, drawn for the Braille Institute so letters are hard to confuse, carries everything meant to be read, at 15px or larger. Both have open licences and are self-hosted through `next/font`. `src/app/studio.css` holds layout and motion; `src/app/reading.css` loads last and sets all reading text and the CV.
 
 ## Motion and access
 
-The one big moment is the Home photograph developing like a print: black, red safelight, full image. Elsewhere a red pencil ring marks the selected frame, silent previews play in it, filters rearrange smoothly, and pages fade in quickly. Reduced-motion preferences remove movement. Hover-only interaction is limited to pointer devices. Navigation is keyboard operable, controls are labeled, and the mobile menu has explicit open/close state. There is no custom cursor, Lenis, scroll hijack or paid plugin. Full videos never autoplay; only the silent previews do, and they are off with reduced motion or data saver.
+The one big moment is Home: the raft photograph develops, then scrolling pulls the camera back until it is a single frame on a red safelit contact sheet of all the work. A loupe shows any frame in full colour and plays its silent preview; it can be paused. On Work, frames are exposed from red to colour as they scroll in, and a chosen picture grows into the video on its page (browsers without view transitions get an ordinary link). Reduced-motion preferences remove all of this. Navigation is keyboard operable and controls are labelled. There is no custom cursor, Lenis or paid plugin. Full videos never autoplay; previews are off with reduced motion or data saver.
 
 ## Content and media rules
 

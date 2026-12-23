@@ -25,3 +25,6 @@ public/images/references/cover.png
 
 # Earlier single-page draft, not part of the site.
 edwin_aby_portfolio_aistudio.html
+
+# Lists original file names, some with people's names.
+scripts/make-media.py

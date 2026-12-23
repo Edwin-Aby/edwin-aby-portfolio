@@ -1,0 +1,134 @@
+/* Reading layer, loaded last. One rule for the whole site: Bodoni speaks in headlines,
+   Atkinson Hyperlegible carries everything you actually read, and nothing is smaller than 15px. */
+:root{--sans:var(--font-reading),Arial,Helvetica,sans-serif;--mono:var(--sans);--quiet:#b9b6ad;--rust:#a92a18}
+body{font:400 17px/1.6 var(--sans);letter-spacing:0}
+.page-title{letter-spacing:-.04em;font-size:clamp(56px,10.5vw,144px)}
+.page-deck,.subpage .page-deck{max-width:46ch;font:400 clamp(19px,1.5vw,22px)/1.5 var(--sans);color:#d0cdc3;text-wrap:pretty}
+.nav-links{font:500 17px/1 var(--sans)}
+.brand{font:700 16px/1 var(--sans);letter-spacing:.08em}
+.arrow-link,.copy-email,.solid-link,.text-link,.services-end>a,.about-practice-links>a,.contact-socials a,.quiet-button{font:600 17px/1.2 var(--sans);letter-spacing:0}
+.text-link,.services-end>a,.about-practice-links>a,.contact-socials a{min-height:44px}
+.quiet-button{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 24px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;transition:background .2s,color .2s}
+.quiet-button:hover{background:var(--paper);color:var(--ink)}
+.hero-line p{font-size:18px}
+.hero-line p:first-child{font:italic 26px/1.2 var(--serif)}
+.work-filters button{font:500 17px/1 var(--sans)}
+.work-filters span{color:var(--quiet);font-size:15px}
+.strip-caption{color:var(--quiet);font-size:16px}
+.strip-caption strong{font:600 19px/1.3 var(--sans)}
+.project-copy>p{font-size:19px;color:#d0cdc3}
+.project-copy dl>div{font-size:17px}
+.project-copy dt{color:var(--quiet)}
+.project-copy dd a{text-decoration:underline;text-underline-offset:4px}
+.project-next>span{font-size:18px}
+.ways-detail{font-size:18px}
+.footer-aside>a{font:600 18px/1.3 var(--sans)}
+.social-row{font:500 17px/1 var(--sans)}
+.footer-bottom{color:var(--quiet);font:400 16px/1.4 var(--sans);letter-spacing:0}
+
+/* About */
+.about-point-copy p,.about-bridge>div:first-child>p,.about-skills-heading p{max-width:62ch;color:#d0cdc3;font:400 18px/1.65 var(--sans)}
+.about-point-copy p+p{margin-top:1.1em}
+.observation-row{display:block;padding:18px 0}
+.observation-row p{font:500 clamp(19px,1.8vw,24px)/1.4 var(--sans)}
+.about-study strong{font:600 22px/1.35 var(--sans)}
+.about-study>span:not(.study-index){color:var(--quiet);font:400 17px/1.5 var(--sans)}
+.skill-label,.about-skill-group .skill-label{margin:0;color:var(--signal);font:600 18px/1.4 var(--sans);letter-spacing:0}
+.skill-tags span,.about-skill-group .skill-tags span,.study-skills span,.experience-group-skills span{padding:7px 12px;color:var(--paper);font:400 16px/1.35 var(--sans)}
+.about-languages strong{font:600 18px/1.4 var(--sans)}
+.about-languages li span{color:var(--quiet);font:400 16px/1.45 var(--sans)}
+
+/* Experience */
+.experience-group>summary{grid-template-columns:minmax(0,1fr) auto 14px;padding:26px 6px 26px 0}
+.experience-group-title{font:400 clamp(26px,3vw,40px)/1.15 var(--serif)}
+.experience-group-count{color:var(--quiet);font:400 16px/1.4 var(--sans);letter-spacing:0;white-space:nowrap}
+.experience-group-entries{max-width:none;margin:0 0 28px}
+.experience-group-entries li{padding:22px 0}
+.experience-group-entries li:before{display:none}
+.experience-group-entry-meta{justify-content:flex-start;gap:8px 20px;flex-wrap:wrap;color:var(--quiet);font:400 16px/1.45 var(--sans);letter-spacing:0;text-transform:none}
+.experience-group-entry-meta span:last-child{color:var(--paper)}
+.experience-group-entries h3{margin:6px 0 4px;font:600 clamp(20px,1.7vw,24px)/1.3 var(--sans)}
+.experience-group-org{color:#d0cdc3;font:400 18px/1.45 var(--sans)}
+.experience-education-note strong{font:600 21px/1.35 var(--sans)}
+.experience-education-note>div+div>span{color:var(--quiet);font:400 17px/1.5 var(--sans)}
+
+/* Services */
+.services-intro{display:block}
+.services-intro p{max-width:58ch;color:#d0cdc3;font:400 19px/1.6 var(--sans)}
+.service-row{grid-template-columns:1fr minmax(220px,.5fr);gap:20px clamp(24px,6vw,88px);padding:34px 0}
+.service-main h2{margin:0 0 10px;font-size:clamp(28px,3vw,42px)}
+.service-main p,.service-audience p{color:#d0cdc3!important;font:400 17px/1.6 var(--sans)}
+.service-audience{padding:0;border:0}
+.service-audience strong{color:var(--paper);font-weight:600}
+.service-audience>a{width:46px;height:46px}
+
+/* Contact */
+.form-intro p,.contact-direct>p{color:#d0cdc3;font:400 17px/1.6 var(--sans)}
+.inquiry-form{gap:24px}
+.inquiry-form label{color:var(--paper);font:600 17px/1.4 var(--sans);letter-spacing:0;text-transform:none}
+.inquiry-form input,.inquiry-form select,.inquiry-form textarea{padding:14px 16px;border:1px solid #77756f;background:#1a1b19;font:400 18px/1.4 var(--sans)}
+.inquiry-form input:focus,.inquiry-form select:focus,.inquiry-form textarea:focus{outline:2px solid var(--signal);outline-offset:2px;border-color:transparent;box-shadow:none}
+.form-actions button{font:600 17px/1 var(--sans)}
+.form-status{font:400 17px/1.5 var(--sans)}
+.contact-direct>a{grid-template-columns:auto 1fr;align-items:center;width:100%;font:600 20px/1.3 var(--sans)}
+.contact-direct>a small{color:var(--quiet);font:400 17px/1.4 var(--sans)}
+
+/* CV: one column, dates beside the role, black on warm white */
+.cv-page{padding-top:clamp(116px,16vh,150px)}
+.cv-intro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:28px 48px;max-width:880px;margin-inline:auto}
+.cv-intro .page-title{margin:0;font-size:clamp(52px,7vw,92px);line-height:1}
+.cv-actions{gap:12px;margin:0}
+.cv{max-width:880px;margin:clamp(32px,5vw,56px) auto 0;padding:clamp(28px,6vw,72px);background:#f5f3ec;color:#171816}
+.cv h2,.cv h3,.cv h4,.cv p,.cv ul,.cv ol,.cv dl,.cv dd{margin:0;padding:0;list-style:none}
+.cv-top{padding-bottom:32px}
+.cv-top h2{font:400 clamp(44px,6vw,64px)/1 var(--serif);letter-spacing:-.02em}
+.cv-top>p{max-width:52ch;margin-top:14px;font-size:19px;line-height:1.5}
+.cv-top ul{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:18px}
+.cv-top a{display:inline-flex;align-items:center;min-height:36px;color:var(--rust);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.cv section{padding:30px 0;border-top:1px solid #b5b2a6}
+.cv section:last-child{padding-bottom:0}
+.cv h3{margin-bottom:18px;color:var(--rust);font:600 23px/1.2 var(--sans)}
+.cv-role{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 28px}
+.cv-role+.cv-role{margin-top:20px}
+.cv-role h4{font:600 19px/1.35 var(--sans)}
+.cv-role p{grid-column:1;color:#45433d;font-size:17px;line-height:1.5}
+.cv-date{color:#45433d;font-size:17px;line-height:1.5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cv dl>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 24px}
+.cv dl>div+div{margin-top:14px}
+.cv dt{font-weight:600}
+.cv dd{color:#33322d}
+.cv-more{display:flex;width:max-content;margin:28px auto 0}
+@media(max-width:640px){
+  .cv-page.page-wrap{width:100%;padding-inline:0}
+  .cv-intro,.cv-more{margin-inline:20px}
+  .cv{padding:32px 20px}
+  .cv-role{grid-template-columns:1fr}
+  .cv-role p{grid-row:2}
+  .cv dl>div{grid-template-columns:1fr}
+  .cv-top ul{flex-direction:column}
+  .cv-actions>*{flex:1 1 auto;justify-content:center}
+  .service-row{grid-template-columns:1fr;gap:14px}
+  .service-audience{grid-column:auto}
+  .service-audience>a{position:static;margin-top:12px}
+  .experience-group>summary{grid-template-columns:minmax(0,1fr) auto 14px;gap:14px}
+  .page-title{font-size:clamp(52px,15.5vw,84px)}
+}
+@page{size:A4;margin:14mm 16mm}
+@media print{
+  html,body{font-size:10.5pt!important;line-height:1.4!important}
+  .cv-intro,.cv-more{display:none!important}
+  .cv{max-width:none;margin:0;padding:0;background:#fff;color:#111}
+  .cv-top{padding-bottom:5mm}
+  .cv-top h2{font-size:27pt}
+  .cv-top>p{max-width:none;margin-top:2mm;font-size:11.5pt}
+  .cv-top ul{gap:0 5mm;margin-top:1.5mm;font-size:9.5pt}
+  .cv-top a{min-height:0;color:#7d1d0f!important}
+  .cv section{padding:3.4mm 0}
+  .cv h3{margin-bottom:2.5mm;font-size:13pt;break-after:avoid}
+  .cv-role+.cv-role{margin-top:1.7mm}
+  .cv-role,.cv dl>div{break-inside:avoid}
+  .cv-role h4{font-size:11pt;line-height:1.25}
+  .cv-role p,.cv-date,.cv dd,.cv dt{font-size:10.5pt;line-height:1.3;color:#222}
+  .cv dl>div{grid-template-columns:42mm 1fr}
+  .cv dl>div+div{margin-top:1.8mm}
+}

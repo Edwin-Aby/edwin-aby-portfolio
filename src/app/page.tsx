@@ -1,33 +1,37 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ContactSheet } from "@/components/contact-sheet";
 import { ContactStrip } from "@/components/contact-strip";
 import { CopyEmail } from "@/components/copy-email";
-import { HeroPhotograph } from "@/components/hero-photograph";
 import { Reveal } from "@/components/reveal";
 import { WaysIn, type WayIn } from "@/components/ways-in";
 import { site } from "@/data/site";
-import { work } from "@/data/work";
+import { mediaFor, work } from "@/data/work";
 
 const waysIn: WayIn[] = [
   { name: "Frames", detail: "Photography, held still.", href: "/work?filter=photography", image: "/images/hero/raft.jpg", alt: "" },
-  { name: "Feelings", detail: "Images, sound, time.", href: "/work?filter=moving-image", image: "/video-posters/kayaltheeram-valluvassery.jpg", alt: "" },
+  { name: "Feelings", detail: "Teasers and short films.", href: "/work?filter=films", image: mediaFor(work.find((item) => item.slug === "ymi-office-bearers")!).cover, alt: "" },
   { name: "Stories", detail: "A creative eye, a technical mind.", href: "/about", image: site.profilePortrait, alt: "" },
 ];
 
+// Wide frames spread between tall ones, with the opening photograph in the middle of the sheet.
+const opening = "raft-black-and-white";
+const wide = work.filter((item) => item.ratio > 1 && item.slug !== opening);
+const tall = work.filter((item) => item.ratio <= 1);
+const mixed = wide.flatMap((item, index) => [...tall.slice(Math.round((index * tall.length) / wide.length), Math.round(((index + 1) * tall.length) / wide.length)), item]);
+mixed.splice(Math.round(mixed.length / 2), 0, work.find((item) => item.slug === opening)!);
+
 export default function Home() {
   return <>
-    <section className="hero" aria-labelledby="home-title">
-      <HeroPhotograph />
-      <div className="hero-copy">
+    <ContactSheet items={mixed} start={opening}>
         <h1 id="home-title"><span><span>Edwin</span></span> <span><span><i>Aby</i></span></span></h1>
         <div className="hero-line">
           <p>{site.tagline}</p>
           <p>{site.role}</p>
           <Link className="arrow-link" href="#work">See the work <ArrowDown size={18} aria-hidden="true" /></Link>
         </div>
-      </div>
-    </section>
-    <div id="work"><ContactStrip items={work.filter((item) => item.featured && (item.poster || item.image))} /></div>
+    </ContactSheet>
+    <ContactStrip items={work.filter((item) => item.featured)} />
     <section className="ways-section" aria-labelledby="ways-title">
       <h2 id="ways-title">Three ways into a <i>story.</i></h2>
       <WaysIn items={waysIn} />
