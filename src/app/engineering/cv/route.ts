@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { chronologicalExperience, education, languages, music } from "@/data/experience";
-import { award, moreProjects, projects, toolkit } from "@/data/projects";
+import { award, projects, toolkit } from "@/data/projects";
 import { site } from "@/data/site";
 import { page, t } from "@/engineering/shell";
 
@@ -21,7 +21,7 @@ export function GET() {
 <div class="links"><span style="display:inline-flex;align-items:center">Kochi, Kerala</span><a href="mailto:${site.email}">${site.email}</a>${links.map((href) => `<a href="${href}">${readable(href)}</a>`).join("")}</div>
 <section><h2>Education</h2><ul>${entry(education.qualification.replace(" - ", ", "), education.years, `${education.institution}, Kochi. CGPA ${education.cgpa}. Coursework: ${education.coursework.join(", ")}.`)}</ul></section>
 <section><h2>Achievements</h2><ul>${entry(award.title, award.date, `${award.where}. ${award.place} finalist teams, from more than 1,000 participants across all rounds.`)}${entry("Solo builder, TechX CogniCraft 2026", "Dec 2026", "RSET. Built and shipped Countless, an assistive money app.")}</ul></section>
-<section><h2>Projects</h2><ul>${projects.map((project) => entry(project.title, project.date, `${project.line}${project.proof ? ` ${project.proof}` : ""} ${project.stack.join(", ")}.`)).join("")}${moreProjects.map((project) => entry(project.title, project.date, `${project.line} ${project.stack}.`)).join("")}</ul></section>
+<section><h2>Projects</h2><ul>${projects.map((project) => entry(project.title, project.date, `${project.line}${project.proof ? ` ${project.proof}` : ""} ${project.stack.join(", ")}.`)).join("")}</ul></section>
 <section><h2>Skills</h2><dl>${toolkit.map((group) => `<div><dt>${t(group.label)}</dt><dd>${t(group.items.join(", "))}</dd></div>`).join("")}</dl></section>
 <section><h2>Experience and leadership</h2><ul>${lead("tedxrset")}${entry("Documentation and Marketing Team", role("overdrive").dateDisplay, "Overdrive Racing, RSET. Worked with the engineering sub-teams on the kart design report in IEEE format, and made the submission videos.")}${lead("gensys")}${lead("voicehunt")}</ul></section>
 <section><h2>Music</h2><ul>${entry(music.title, undefined, `${music.course}. ${music.detail}`)}</ul></section>

@@ -28,6 +28,8 @@ const scenes = {
   dino: picture((s) => draw(s, "            ######## /           ##o#######/           ##########/           ##########/           #####     /           ######## /#         ######     /#        #######     /##     ##########    /###   ######## #     /#############        /#############        / ############        /  ##########         /   ########          /    ### ##           /    ##   #           /    #    #           /    ##   ##          ", 2, 3, 1, 1.9)),
   race: picture((s) => { block(s, 2, 3, 12, 4, GREY, 1.1); block(s, 2, 10, 20, 4, BLUE, 2.4); block(s, 2, 17, 8, 4, GREY, 1.1); block(s, 19, 10, 3, 4, AMBER, 3); }),
   sky: picture((s) => { for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) { const q = (x > 11 ? 1 : 0) + (z > 11 ? 2 : 0), a = x % 12 - 5.5, b = z % 12 - 5.5, r = Math.hypot(a, b); if (x % 12 === 11 || z % 12 === 11) continue; put(s, x, z, r < 2 ? AMBER : [BLUE, INK, GREY, BLUE][q], q === 3 ? .7 + (x * 7 + z * 3) % 5 * .35 : q === 2 ? 1 + Math.sin(b * 1.2) * .5 : Math.max(.6, 2.2 - r * .3)); } }),
+  // Two rows of bays seen from above: cars in blue, the free slot in amber.
+  park: picture((s) => { for (let k = 0; k < 5; k++) for (const [z, far] of [[2, true], [15, false]]) { const x = 2 + k * 4, free = far ? k === 3 : k === 1; block(s, x - 1, z, 1, 7, GREY, .95); if (free) block(s, x, z, 3, 7, AMBER, .72); else { block(s, x, z + 1, 3, 5, far && k === 1 ? INK : BLUE, 1.5); block(s, x, z + 2, 3, 3, far && k === 1 ? INK : BLUE, 2.3); } } block(s, 21, 2, 1, 7, GREY, .95); block(s, 21, 15, 1, 7, GREY, .95); }),
   six: picture((s) => draw(s, DIGIT[6], 4, 2, 3, 2)),
   hello: picture((s) => { draw(s, DIGIT.H, 2, 5, 2, 1.9); draw(s, DIGIT.I.replaceAll("#", "o"), 15, 5, 2, 1.9); }),
 };

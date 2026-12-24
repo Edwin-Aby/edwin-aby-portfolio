@@ -130,10 +130,18 @@ export const projects: Project[] = [
     ],
     shots: [picture("nebula-hub", "themes", 2000 / 737, "All the Nebula Hub themes in dark and light.")],
   },
-];
-
-export const moreProjects = [
-  { title: "Vehicle Parking", line: "A parking management system in four modules, built as a college database project.", stack: "PHP, MySQL", date: "Sep 2026", href: `${GITHUB}/Vehicle-Parking-Management-System` },
+  {
+    slug: "vehicle-parking", title: "Vehicle Parking",
+    line: "A parking system where people reserve a slot on a map, and the fee is worked out when they leave.",
+    date: "Sep 2026", made: "A group project for our college database course", stack: ["PHP", "MySQL", "JavaScript"], scene: "park",
+    proof: "Eight linked database tables behind it.",
+    links: [{ label: "Read the code", href: `${GITHUB}/Vehicle-Parking-Management-System/tree/database-expansion` }],
+    sections: [
+      { title: "What it does", text: "A driver picks a location on a map, sees which slots are free for a car or a bike, and reserves one. Staff record vehicles coming in and going out, and take the payment at the end." },
+      { title: "How it works", text: "Owners, vehicles, locations, slots, rates, bookings, visits and payments each have their own table, linked so that a payment can’t exist without a visit. A booking locks the slot while it checks it, and is undone completely if any step fails." },
+      { title: "My part", text: "I set up the database and wrote back-end code for owners, vehicles, slots, locations, bookings, and entry and exit. My classmates worked on the web pages, billing and other parts of the back end." },
+    ],
+  },
 ];
 
 export const award = { place: "6th of 14", title: "Finalist, TrueFoundry Forge-a-thon", where: "Techfest, IIT Bombay", date: "Dec 2026", what: "finalist teams at the TrueFoundry Forge-a-thon, Techfest IIT Bombay. More than 1,000 people took part across all rounds." };
