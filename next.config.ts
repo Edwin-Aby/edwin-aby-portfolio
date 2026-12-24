@@ -36,7 +36,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Keep each resized photo for 31 days. The default (60 seconds) would redo them constantly and use up the free Vercel allowance.
   // Because of this, a replaced photo needs a new file name to show up straight away.
-  images: { minimumCacheTTL: 2678400 },
+  // Fewer sizes means fewer resized copies of each photo, for the same reason.
+  images: { minimumCacheTTL: 2678400, deviceSizes: [640, 828, 1200, 1920, 2400], imageSizes: [256, 384] },
   outputFileTracingRoot: path.resolve(process.cwd()),
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

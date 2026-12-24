@@ -244,6 +244,8 @@ main:has(.closing)+.site-footer,main:has(.project-next)+.site-footer{margin-top:
 .chapter header p{margin:0;color:#c7c4ba;font-size:18px}
 .chapters{animation:page-in .5s var(--ease)}
 .frames{--h:clamp(400px,32vw,540px);display:flex;flex-wrap:wrap;gap:clamp(28px,3vw,44px) clamp(12px,1.3vw,20px);margin:0;padding:0;list-style:none}
+/* Where wide frames follow each other, two fit side by side instead of one filling the page. */
+.frames:has(>[data-wide=true]+[data-wide=true]){--h:clamp(260px,29vw,480px)}
 .frames:after{flex:1000 1 0;content:""}
 .frames li{flex:var(--ratio) 1 calc(var(--ratio)*var(--h));min-width:0;max-width:100%}
 .work-card:nth-child(even){margin-top:0}
