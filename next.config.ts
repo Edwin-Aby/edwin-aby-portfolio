@@ -34,6 +34,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Keep each resized photo for 31 days. The default (60 seconds) would redo them constantly and use up the free Vercel allowance.
+  // Because of this, a replaced photo needs a new file name to show up straight away.
+  images: { minimumCacheTTL: 2678400 },
   outputFileTracingRoot: path.resolve(process.cwd()),
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

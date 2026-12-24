@@ -25,7 +25,7 @@ Open http://localhost:3000. Use `npm run typecheck` for TypeScript validation an
 
 ## Add a video or photograph
 
-**Photographs.** Run `python scripts/make-photos.py SLUG first.jpg second.jpg ...` (needs Pillow). It writes `public/photos/SLUG/01.jpg` onwards and the thumbnail, without hidden camera or location data. Then add a `series(...)` entry to `src/data/work.ts` with each shape and an honest `alt`; the first photograph is the cover.
+**Photographs.** Run `python scripts/make-photos.py SLUG first.jpg second.jpg ...` (needs Pillow). It writes `public/photos/SLUG/01.jpg` onwards and the thumbnail, without hidden camera or location data. Then add a `series(...)` entry to `src/data/work.ts` with each shape and an honest `alt`; the first photograph is the cover. Resized photos are kept for 31 days, so when you replace a published photo, use a new slug or the old picture may keep showing.
 
 **Videos.**
 

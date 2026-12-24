@@ -19,7 +19,7 @@ const names = [
   ["PSB Architects", "psb-architects-thrissur-exterior"], ["Valluvassery Builders", "kayaltheeram-valluvassery"], ["Concepts Design Studio", "concepts-maradu-house"],
   ["GoExotic", "goexotic-unvault-lab-reel"], ["Unvault", "goexotic-design-challenge-1"], ["Acero", "acero-kitchens-wardrobes"], ["Ahanas", "ahanas-ranch-villa"],
   ["Likhith & Elna Concepts", "skyline-legend-living"], ["Uplivo", "uplivo-portrait-reel"], ["YMI", "ymi-office-bearers"], ["Overdrive Racing", "overdrive-racing-team-film"],
-  ["MUNIC", "munic-2025"], ["Assisi MUN", "assisi-mun-2025"],
+  ["MUNIC", "munic-2025"], ["Assisi MUN", "assisi-mun-2025"], ["SSET MUN", "ssetmun-photographs"],
 ];
 
 const person = {

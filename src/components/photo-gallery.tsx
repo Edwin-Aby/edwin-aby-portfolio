@@ -6,6 +6,22 @@ import { useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import type { Photo } from "@/data/work";
 
+/** Splits the photographs into full rows of similar height (widths adding up to about three times the height), in order. */
+function intoRows(photos: Photo[]) {
+  const best: { cost: number; from: number }[] = [{ cost: 0, from: 0 }];
+  for (let end = 1; end <= photos.length; end++) {
+    best[end] = { cost: Infinity, from: 0 };
+    for (let from = end - 1, width = 0; from >= 0; from--) {
+      width += photos[from].ratio;
+      const cost = best[from].cost + Math.log(width / 3) ** 2;
+      if (cost < best[end].cost) best[end] = { cost, from };
+    }
+  }
+  const rows: Photo[][] = [];
+  for (let end = photos.length; end > 0; end = best[end].from) rows.unshift(photos.slice(best[end].from, end));
+  return rows.flatMap((row) => { const width = row.reduce((sum, photo) => sum + photo.ratio, 0); return row.map((photo) => ({ photo, share: photo.ratio / width, gaps: row.length - 1 })); });
+}
+
 /** The first photograph large, then the words (children), then the rest. Any of them opens the full-screen viewer. */
 export function PhotoGallery({ photos, title, children }: { photos: Photo[]; title: string; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -14,6 +30,9 @@ export function PhotoGallery({ photos, title, children }: { photos: Photo[]; tit
   const [current, setCurrent] = useState(0);
   const reduce = useReducedMotion();
   const [lead, ...rest] = photos;
+  // Phones pair upright photographs. An odd one out takes the full width, so no gap is left beside it.
+  const upright = rest.filter((photo) => photo.ratio <= 1.2);
+  const alone = upright.length % 2 ? upright[upright.length - 1] : undefined;
 
   function show(index: number) {
     setOpen(true); setCurrent(index);
@@ -37,8 +56,8 @@ export function PhotoGallery({ photos, title, children }: { photos: Photo[]; tit
     </div>
     {children}
     {rest.length > 0 && <ul className="photo-rows">
-      {rest.map((photo, index) => <li key={photo.src} data-wide={photo.ratio > 1.2} style={{ "--ratio": photo.ratio } as CSSProperties}>
-        <button type="button" className="photo-open" onClick={() => show(index + 1)} aria-label={`Open full screen: ${photo.alt}`}><Image src={photo.src} alt={photo.alt} fill sizes={photo.ratio > 1.2 ? "(max-width: 899px) 92vw, 60vw" : "(max-width: 899px) 46vw, 36vw"} /></button>
+      {intoRows(rest).map(({ photo, share, gaps }, index) => <li key={photo.src} data-wide={photo.ratio > 1.2 || photo === alone} style={{ "--ratio": photo.ratio, "--share": share, "--gaps": gaps } as CSSProperties}>
+        <button type="button" className="photo-open" onClick={() => show(index + 1)} aria-label={`Open full screen: ${photo.alt}`}><Image src={photo.src} alt={photo.alt} fill sizes={`(max-width: 899px) ${photo.ratio > 1.2 || photo === alone ? 92 : 46}vw, ${Math.ceil(share * 92)}vw`} /></button>
       </li>)}
     </ul>}
     <dialog ref={dialog} className="viewer" aria-label={`${title}, photographs`} onKeyDown={onKeyDown} onClose={() => { setOpen(false); document.documentElement.style.overflow = ""; }}>
