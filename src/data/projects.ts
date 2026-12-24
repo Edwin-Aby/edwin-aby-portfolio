@@ -30,7 +30,7 @@ export const projects: Project[] = [
   {
     slug: "itc-recon-agent", title: "ITC Recon Agent",
     line: "An AI agent that checks a business’s purchase records against its GST records, and claims tax credit only after a person approves.",
-    date: "Dec 2026", made: "Forge-a-thon finale, Techfest IIT Bombay", stack: ["Node.js", "TrueForge SDK", "MCP"], scene: "ledger",
+    date: "Dec 2026", made: "TrueFoundry Forge-a-thon, Round 1", stack: ["Node.js", "TrueForge SDK", "MCP"], scene: "ledger",
     proof: "Passes 13 of 13 test cases, about 14 seconds each.",
     links: [{ label: "Read the code", href: `${GITHUB}/itc-recon-agent` }],
     sections: [
