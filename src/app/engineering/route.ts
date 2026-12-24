@@ -6,7 +6,7 @@ import { board, out, page, t } from "@/engineering/shell";
 export const dynamic = "force-static";
 
 const linkedIn = site.socials.find((social) => social.label === "LinkedIn")!.href;
-const NOTES = ["C", "D", "E", "G", "A", "C", "D", "E"];
+const NOTES = ["C", "D", "E", "F", "G", "A", "B", "C"];
 
 export function GET() {
   const list = projects.map((project, index) => {

@@ -82,7 +82,7 @@ function hiss(cut, length, volume, when) {
   s.buffer = noise; f.type = "highpass"; f.frequency.value = cut; g.gain.setValueAtTime(volume, when); g.gain.exponentialRampToValueAtTime(.0001, when + length);
   s.connect(f).connect(g).connect(audio.destination); s.start(when); s.stop(when + length);
 }
-const SCALE = [0, 2, 4, 7, 9, 12, 14, 16];
+const SCALE = [0, 2, 4, 5, 7, 9, 11, 12]; // C major, one octave
 const note = (k, when) => { const f = 261.63 * 2 ** (SCALE[k] / 12); tone("triangle", f, f, .55, .22, when); tone("sine", f * 2, f * 2, .3, .06, when); };
 const voices = [(t) => tone("sine", 150, 44, .28, .8, t), (t) => { hiss(1400, .16, .3, t); tone("triangle", 210, 140, .1, .25, t); }, (t) => hiss(7500, .05, .13, t), (t) => note(step % 8 === 3 ? 2 : 4, t)];
 function sequencer() {

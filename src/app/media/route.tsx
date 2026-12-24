@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight, Copy, Check, Pause, Play } from "lucide-react";
-import { chapterLabel, chapters } from "@/data/cards";
+import { chapterLabel, chapters, type ChapterId } from "@/data/cards";
 import { site } from "@/data/site";
 import { toCard, work } from "@/data/work";
 import { Photo, resized, srcSet } from "@/media/photo";
@@ -11,7 +11,16 @@ export const dynamic = "force-static";
 
 const cards = work.map(toCard);
 // One row per kind of work, each with the cover of its first piece.
-const waysIn = chapters.map((chapter) => ({ name: chapter.label, detail: chapter.intro, href: `/media/work?filter=${chapter.id}`, image: cards.find((item) => item.chapter === chapter.id)!.cover }));
+/** One wide photograph for each kind of work, and the part that must stay in view when a phone crops it square. */
+const faces: Record<ChapterId, [src: string, focus: string]> = {
+  spaces: ["/covers/waterside-house.jpg", "50% 36%"],
+  portraits: ["/photos/bridal-portraits/01.jpg", "72% 50%"],
+  events: ["/photos/stage-dance/01.jpg", "82% 50%"],
+  films: ["/covers/behind-the-camera.jpg", "45% 50%"],
+  cars: ["/photos/car-show/01.jpg", "45% 50%"],
+  nature: ["/photos/morning-fog/01.jpg", "20% 50%"],
+};
+const waysIn = chapters.map((chapter) => ({ name: chapter.label, detail: chapter.intro, href: `/media/work?filter=${chapter.id}`, image: faces[chapter.id][0], focus: faces[chapter.id][1] }));
 
 const person = {
   "@context": "https://schema.org", "@type": "Person", name: "Edwin Aby", url: site.url, jobTitle: ["Photographer", "Videographer", "Video editor"],
@@ -141,7 +150,7 @@ export function GET() {
           <nav className="ways-list" aria-label="Kinds of work">
             {waysIn.map((item, index) => (
               <a key={item.name} href={item.href} data-active={index === 0}>
-                <span className="ways-thumb"><Photo src={item.image} alt="" sizes="96px" /></span>
+                <span className="ways-thumb"><Photo src={item.image} alt="" sizes="160px" focus={item.focus} /></span>
                 <span className="ways-name">{item.name}</span>
                 <span className="ways-detail">{item.detail}</span>
                 <ArrowUpRight aria-hidden="true" />
@@ -149,7 +158,7 @@ export function GET() {
             ))}
           </nav>
           <div className="ways-print" aria-hidden="true">
-            {waysIn.map((item, index) => <Photo key={item.name} src={item.image} alt="" sizes="36vw" active={index === 0} />)}
+            {waysIn.map((item, index) => <Photo key={item.name} src={item.image} alt="" sizes="42vw" focus={item.focus} active={index === 0} />)}
           </div>
         </div>
       </section>
