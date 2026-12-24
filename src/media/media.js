@@ -84,6 +84,7 @@
   const toggle = $(".menu-toggle"), menu = $(".nav-links");
   function setMenu(open) {
     menu.classList.toggle("is-open", open);
+    root.style.overflow = open ? "hidden" : ""; // the page behind an open menu stays put
     toggle.setAttribute("aria-expanded", open);
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   }
@@ -244,7 +245,9 @@
       print.style.transform = still ? "" : `translate(${x - fromX}px,${y - fromY}px) scale(${zoom / scale})`;
       print.style.opacity = still ? 1 - ramp(pull, 0.4, 1) : 1;
       shade.style.opacity = 1 - ramp(pull, 0, 0.45);
-      red.style.opacity = ramp(pull, 0.45, 0.95);
+      const tint = ramp(pull, 0.45, 0.95);
+      red.style.opacity = tint;
+      red.style.display = tint ? "" : "none"; // blending costs time even when invisible
       words.style.opacity = 1 - ramp(pull, 0, 0.26);
       words.style.transform = still ? "" : `translateY(${-70 * ramp(pull, 0, 0.3)}px)`;
       words.style.visibility = pull > 0.27 ? "hidden" : "visible";
@@ -304,7 +307,7 @@
     // Tabbing to a frame scrolls to the finished sheet and puts the loupe on it.
     area.addEventListener("focusin", (event) => {
       if (!event.target.matches(":focus-visible") || lastTouch) return;
-      if (!settled) window.scrollTo({ top: section.offsetTop + section.offsetHeight - innerHeight, behavior: "instant" });
+      if (!settled) window.scrollTo({ top: section.offsetTop + section.offsetHeight - stage.offsetHeight, behavior: "instant" });
       held = true; lookAt(frames.indexOf(event.target.parentElement)); clearTimeout(timer);
     });
     pause.addEventListener("click", () => {
@@ -316,7 +319,8 @@
     $$("a,button", caption).forEach((control) => { control.tabIndex = -1; });
     caption.dataset.visible = false;
 
-    const progress = () => { const box = section.getBoundingClientRect(); return clamp(-box.top / (box.height - innerHeight)); };
+    // Measured against the stage, not the window: a phone's address bar changes the window while you scroll, and the zoom would jump.
+    const progress = () => { const box = section.getBoundingClientRect(); return clamp(-box.top / (box.height - stage.offsetHeight)); };
     pulled = progress();
     const soften = spring(160, 32, 0.6, 0.0005, [pulled], ([value]) => aim(value));
     measure();
@@ -335,12 +339,16 @@
     const desktop = media("(min-width: 900px) and (min-height: 560px) and (hover: hover) and (pointer: fine)");
     let travel = 0, selected = 0, visible = false, centres = [], schedule, place = 0, calm;
     // The prints hang in a shallow curve and swing a little when the line is pulled, then come to rest.
+    // Only the print itself turns: its box is what a swipe snaps to, and must hold still or the two fight.
+    // Where the line is swiped by hand the prints hang flat and only swing.
+    const prints = frames.map((frame) => $(".strip-print", frame)), widths = [];
+    let half = 1;
     function hang([sway]) {
-      const half = viewport.clientWidth / 2;
-      frames.forEach((frame, index) => {
-        const side = Math.max(-1.4, Math.min(1.4, (centres[index] - place - half) / half));
-        const lag = sway * (0.75 + (index % 3) * 0.2) * Math.min(1, 280 / frame.offsetWidth); // wide prints are heavier and swing less
-        frame.style.transform = quiet.matches ? "" : `translateZ(${-16 * side * side}px) rotateY(${-9 * side}deg) rotateZ(${lag}deg) rotateX(${Math.abs(lag) * 0.9}deg)`;
+      prints.forEach((print, index) => {
+        const side = Math.max(-1.4, Math.min(1.4, (centres[index] - place - half) / half)), depth = travel ? 1 : 0;
+        if (Math.abs(centres[index] - place - half) > half * 2.4) return; // far off screen
+        const lag = sway * (0.75 + (index % 3) * 0.2) * Math.min(1, 280 / widths[index]); // wide prints are heavier and swing less
+        print.style.transform = quiet.matches ? "" : `translateZ(${-16 * side * side * depth}px) rotateY(${-7 * side * depth * Math.min(1, 300 / widths[index])}deg) rotateZ(${lag}deg) rotateX(${Math.abs(lag) * 0.9}deg)`;
       });
     }
     const swing = spring(70, 5.5, 1, 0.02, [0], hang);
@@ -374,7 +382,8 @@
       pick(offset, travel);
     }
     function measure() {
-      centres = frames.map((frame) => frame.offsetLeft + frame.offsetWidth / 2);
+      centres = frames.map((frame, index) => frame.offsetLeft + (widths[index] = frame.offsetWidth) / 2);
+      half = viewport.clientWidth / 2;
       const distance = track.scrollWidth - viewport.clientWidth;
       travel = desktop.matches && !quiet.matches && distance > 0 ? distance : 0;
       section.classList.toggle("strip--pinned", Boolean(travel));

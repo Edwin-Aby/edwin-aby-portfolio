@@ -169,20 +169,20 @@ h1,h2,h1 *,h2 *,.ways-name,.project-next strong,.footer-cta,.footer-imprint,.str
 .strip-head h2,.ways-section h2,.practice h2,.closing h2{margin:0;font:400 clamp(44px,6.2vw,96px)/.95 var(--serif);letter-spacing:-.035em;text-wrap:balance}
 .strip-head h2{font-size:clamp(40px,4.6vw,72px)}
 .strip-head i,.ways-section h2 i,.closing h2 i{color:var(--signal)}
-.strip-viewport{overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+.strip-viewport{overflow:auto hidden;scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);scrollbar-width:none}
 .strip-viewport::-webkit-scrollbar{display:none}
 .strip--pinned .strip-viewport{overflow:clip}
 .strip-viewport{perspective:1300px;perspective-origin:50% 26px} /* seen from the height of the cord, so far prints stay on it */
 .strip-track{position:relative;display:flex;gap:clamp(22px,2.6vw,46px);align-items:flex-start;width:max-content;margin:0;padding:34px var(--gutter) 26px;list-style:none;transform-style:preserve-3d}
 /* The drying line: a cord across the top, a peg on each side of every print, and white borders like darkroom paper. */
 .strip-track:before{position:absolute;top:25px;right:-40vw;left:-40vw;height:2px;background:#8a867b;content:""}
-.strip-frame{transform-origin:50% -8px}
+.strip-frame,.strip-frame a{transform-style:preserve-3d}
 .strip-print:before,.strip-print:after{position:absolute;z-index:2;top:-18px;left:14%;width:11px;height:34px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#c9a26b,#e6c795 45%,#a67f49);box-shadow:0 3px 5px rgba(0,0,0,.45);content:""}
 .strip-print:after{right:14%;left:auto}
-.strip-print{padding:clamp(7px,.7vw,12px);background:#efece3;box-shadow:0 18px 34px -14px rgba(0,0,0,.75)}
+.strip-print{transform-origin:50% -8px;will-change:transform;padding:var(--mat);background:#efece3;box-shadow:0 18px 34px -14px rgba(0,0,0,.75)}
 .strip--pinned .strip-track{will-change:transform}
-.strip-frame{--h:clamp(320px,55svh,620px);position:relative;flex:none;scroll-snap-align:center}
-.strip-frame{width:min(calc(var(--h)*var(--ratio)),82vw)}
+.strip-frame{--mat:clamp(7px,.7vw,12px);--h:clamp(320px,55svh,620px);position:relative;flex:none;scroll-snap-align:center}
+.strip-frame{width:min(calc(var(--h)*var(--ratio) + 2*var(--mat)),82vw)} /* the white border is added outside, so every print hangs to the same height */
 .strip-frame a{display:block;color:inherit}
 .strip-image{position:relative;display:block;aspect-ratio:var(--ratio);overflow:hidden;background:#1a1b19}
 .strip-image:after{position:absolute;inset:0;background:var(--ink);opacity:.42;transition:opacity .5s var(--ease);content:"";pointer-events:none}
@@ -307,15 +307,14 @@ main:has(.closing)+.site-footer,main:has(.project-next)+.site-footer{margin-top:
 .sheet-stage{position:sticky;top:0;isolation:isolate;height:100svh;min-height:520px;overflow:clip}
 .sheet-camera{position:absolute;inset:0;transform-origin:0 0;will-change:transform,opacity}
 .sheet-area,.loupe-plane{position:absolute;top:92px;right:var(--gutter);bottom:112px;left:var(--gutter)}
-.sheet-area ul{position:absolute;inset:0;background:#0b0c0b;margin:0;padding:0;list-style:none}
-.sheet-area ul:after{position:absolute;inset:0;background:#ee3b22;mix-blend-mode:multiply;content:"";pointer-events:none}
+.sheet-area ul{position:absolute;inset:0;background:#0b0302;margin:0;padding:0;list-style:none}
 .sheet-area ul[data-ready=false]{display:flex;flex-wrap:wrap;gap:6px;overflow:hidden}
 .sheet-area ul[data-ready=true] li{position:absolute}
 .sheet-area ul[data-ready=false] img{width:auto;height:88px}
 /* The sheet is out of sight until the page is scrolled, so its pictures wait for that too. */
 .js .sheet:not([data-started]) .sheet-area img{display:none}
 .sheet-area a{display:block;width:100%;height:100%;outline-offset:2px}
-.sheet-area img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.sheet-area img{display:block;width:100%;height:100%;object-fit:cover} /* already printed in red by scripts/make-sheet.py */
 .sheet-print{--w:max(100vw,149.98svh);position:absolute;top:calc(50% - var(--w)*.3334);left:calc(50% - var(--w)*.49);width:var(--w);aspect-ratio:2560/1707;overflow:hidden;will-change:transform;pointer-events:none}
 @media(min-aspect-ratio:3/2){.sheet-print{left:0}}
 .sheet-print-settle{position:absolute;inset:0;animation:print-settle 2.6s var(--ease) both}
@@ -765,3 +764,8 @@ html:not(.js) .work-filters{display:none}
   .project--tall .project-media .project-still,.project--tall .project-media video{width:calc(70svh*var(--ratio));height:auto}
 }
 .experience-cv{margin-top:48px}
+/* Phones: the red exposure is a plain wash, which is much cheaper to draw while scrolling than blending. */
+@media(max-width:899px){
+  .frames .work-card-media:after,.photo-rows .photo-open:after{mix-blend-mode:normal;animation-name:expose-plain}
+}
+@keyframes expose-plain{0%,30%{opacity:.62}100%{opacity:0}}

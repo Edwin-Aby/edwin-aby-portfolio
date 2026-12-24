@@ -35,7 +35,7 @@ const raftSizes = "(max-aspect-ratio: 3/2) 150vh, 100vw";
 const raftAlt = "A person paddling a bamboo raft across bright water, framed by dark leaves";
 
 function ContactSheet() {
-  const first = mixed[0];
+  const first = mixed.find((item) => item.slug === opening)!; // the frame the loupe opens on
   return (
     <section className="sheet" aria-labelledby="home-title">
       <span id="work" className="sheet-anchor" />
