@@ -44,7 +44,7 @@ export function GET() {
   return page({
     title: "Edwin Aby - Media and engineering",
     description: "Edwin Aby makes photographs and films, and builds AI agents, Android apps and web apps.",
-    path: "/", image: "/opengraph-image.jpg", css, bare: true, scene: "wave",
+    path: "/", image: "/share/front.jpg", css, bare: true, scene: "wave",
     body: `<main><h1 class="sr">Edwin Aby</h1><a class="m" href="/media"><img src="${photo(828)}" srcset="${[640, 828, 1200, 1920].map((width) => `${photo(width)} ${width}w`).join(",")}" sizes="(max-width:767px) 48vh,60vw" alt="" fetchpriority="high"><b aria-hidden="true">Edwin</b><span class="l"><strong>Media <i aria-hidden="true">↗</i></strong>Photographs, films and editing</span></a><a class="e" href="/engineering"><canvas id="board" aria-hidden="true"></canvas><b aria-hidden="true">Aby</b><span class="l"><strong>Engineering <i aria-hidden="true">↗</i></strong>AI agents, Android and web apps</span></a></main>`,
   });
 }

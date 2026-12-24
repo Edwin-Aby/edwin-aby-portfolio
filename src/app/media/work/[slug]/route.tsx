@@ -48,7 +48,7 @@ function Gallery({ photos, title, children }: { photos: Shot[]; title: string; c
     </ul>}
     <dialog className="viewer" aria-label={`${title}, photographs`}>
       <ul className="viewer-track" tabIndex={-1}>
-        {photos.map((photo) => <li key={photo.src}><img className="fill" data-src={resized(photo.src, 1920)} data-srcset={srcSet(photo.src)} sizes="100vw" alt={photo.alt} decoding="async" /></li>)}
+        {photos.map((photo) => <li key={photo.src}><img className="fill" data-src={resized(photo.src, 1920)} data-srcset={srcSet(photo.src)} sizes="100vw" alt={photo.alt} data-camera={photo.camera?.join(", ")} decoding="async" /></li>)}
       </ul>
       <div className="viewer-bar">
         <p aria-live="polite">{lead.alt}</p>
@@ -72,15 +72,17 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   const { cover, length } = toCard(item);
   const film = filmFiles(item.slug);
   const poster = resized(cover, 828);
+  const cameras = [...new Set(item.photos?.flatMap((photo) => photo.camera?.[0] ?? []))];
 
   const copy = (
     <div className="project-copy">
-      <a className="arrow-link" href="/media/work"><ArrowLeft size={18} aria-hidden="true" /> All work</a>
+      <a className="arrow-link" href="/media/work?filter=all"><ArrowLeft size={18} aria-hidden="true" /> All work</a>
       <h1>{item.title}</h1>
       <p>{item.description}</p>
       <dl>
         <div><dt>Kind of work</dt><dd><a href={`/media/work?filter=${item.chapter}`}>{chapterLabel(item.chapter)}</a></dd></div>
         {length && <div><dt>{item.photos ? "Series" : "Length"}</dt><dd>{length}</dd></div>}
+        {cameras.length > 0 && <div><dt>Camera</dt><dd>{cameras.join(", ")}</dd></div>}
         {item.credits?.map((credit) => <div key={`${credit.role}-${credit.name}`}><dt>{credit.role}</dt><dd>{credit.name}</dd></div>)}
       </dl>
       <a className="solid-link" href="/media/contact">Make something like this <ArrowUpRight size={18} aria-hidden="true" /></a>

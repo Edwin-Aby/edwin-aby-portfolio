@@ -3,6 +3,7 @@ import { ArrowUp, ArrowUpRight, Menu, X } from "lucide-react";
 import { navigation } from "@/data/navigation";
 import { site } from "@/data/site";
 import { script, stamp, styles } from "./assets";
+import { resized } from "./photo";
 
 /* The media pages are plain HTML made at build time: no React runtime reaches the browser.
    media.js adds the movement on top; every page reads and links without it. */
@@ -22,7 +23,7 @@ type Page = {
 };
 
 const summary = "Edwin Aby is a photographer, videographer and video editor in Kerala: homes and interiors, portraits, events and short films.";
-const shareDefault = { title: "Edwin Aby - Frames. Feelings. Stories.", description: "Photography, videography and visual storytelling by Edwin Aby.", image: "/opengraph-image.jpg" };
+const shareDefault = { title: "Edwin Aby - Frames. Feelings. Stories.", description: "Photography, videography and visual storytelling by Edwin Aby.", image: "/share/media.jpg" };
 
 function Nav({ at }: { at: string }) {
   const here = (href: string) => (at === href || at.startsWith(`${href}/`) ? "page" : undefined);
@@ -72,13 +73,16 @@ function Footer({ at }: { at: string }) {
 }
 
 // Runs before the page is drawn: marks that scripts work, and applies /media/work?filter=cars without a flash.
-const early = `{const d=document.documentElement,f=new URLSearchParams(location.search).get("filter");d.classList.add("js");if(f)d.dataset.filter=f}`;
+// The Work page opens on the best pieces unless the address asks for something else.
+const early = `{const d=document.documentElement,f=new URLSearchParams(location.search).get("filter");d.classList.add("js");if(f||location.pathname==="/media/work")d.dataset.filter=/^(all|spaces|portraits|events|films|cars|nature)$/.test(f)?f:"best"}`;
 // Fetch a media page as soon as someone reaches for its link.
 const speculation = JSON.stringify({ prefetch: [{ where: { href_matches: ["/media", "/media/*"] }, eagerness: "moderate" }] });
 
 /** Wraps a page in the head, header and footer and answers with the finished HTML. */
 export async function render({ title, description = summary, path: at, share = shareDefault, head, children }: Page) {
   const { renderToStaticMarkup } = await import("react-dom/server");
+  // Photographs are resized for link previews; WhatsApp ignores very large files.
+  const card = `${site.url}${share.image.startsWith("/share/") ? share.image : resized(share.image, 1200)}`;
   const document = (
     <html lang="en">
       <head>
@@ -90,11 +94,11 @@ export async function render({ title, description = summary, path: at, share = s
         <meta property="og:title" content={share.title} />
         <meta property="og:description" content={share.description} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content={`${site.url}${share.image}`} />
+        <meta property="og:image" content={card} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={share.title} />
         <meta name="twitter:description" content={share.description} />
-        <meta name="twitter:image" content={`${site.url}${share.image}`} />
+        <meta name="twitter:image" content={card} />
         <meta name="theme-color" content="#111211" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         {["atkinson", "bodoni", "bodoni-italic"].map((font) => <link key={font} rel="preload" href={`/media/fonts/${font}.woff2`} as="font" type="font/woff2" crossOrigin="" />)}

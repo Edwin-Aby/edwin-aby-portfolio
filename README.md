@@ -25,7 +25,7 @@ Every page is plain HTML written at build time by a route handler, with no React
 | Half | Pages | Look and behaviour |
 |---|---|---|
 | Media | `src/app/media` | `src/media` (`media.css`, `media.js`, shared parts) |
-| Engineering | `src/app/engineering` | `src/engineering/style.ts`, `public/engineering/board.js` (the 3D board, drum machine), `demo.js` (the three try-it demos) |
+| Engineering | `src/app/engineering` | `src/engineering/style.ts`, `public/engineering/board.js` (the 3D board, drum machine), `demo.js` (the four try-it demos) |
 | Front page | `src/app/route.ts` | in the same file |
 
 ## Add or change an engineering project
@@ -46,6 +46,12 @@ Everything on the Work page is listed in `src/data/work.ts`, in the order it app
 **Take a photograph out.** Delete its line in `work.ts`. Give the photographs after it their own number as a third value, for example `[3 / 2, "What it shows.", 4]`.
 
 **Add or replace photographs.** Run `python scripts/make-photos.py --from 7 SERIES new.jpg` with the next unused number, then paste the line it prints into that series. For a new series leave out `--from`. Resized photos are kept for 31 days, so never reuse a number that was already published.
+
+**Change the best twelve.** The Work page opens on the pieces listed in `best` at the end of `src/data/work.ts`, in that order.
+
+**Camera details.** `src/data/camera.json` holds the camera and settings shown in the photo viewer, by series and number. Read them from the original file; leave a photograph out if they are not known.
+
+**Link previews.** Pictures shown when a page is shared are in `public/share` (1200 × 630). Work pages use their own cover.
 
 **Take a whole piece out.** Delete its entry in `work.ts`. Old links to it lead to the Work page.
 

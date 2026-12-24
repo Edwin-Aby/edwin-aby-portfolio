@@ -438,7 +438,7 @@
       const start = top.getBoundingClientRect().top + scrollY - 64;
       if (scrollY > start) window.scrollTo({ top: start, behavior: "instant" });
       bar.scrollTo({ left: button.offsetLeft - 20, behavior: quiet.matches ? "instant" : "smooth" });
-      history.replaceState(null, "", id === "all" ? "/media/work" : `/media/work?filter=${id}`); // shareable link
+      history.replaceState(null, "", id === "best" ? "/media/work" : `/media/work?filter=${id}`); // shareable link
       $(".chapters").getAnimations().forEach((animation) => { animation.cancel(); animation.play(); });
     });
     mark();
@@ -451,7 +451,8 @@
     function show(index) {
       current = index;
       text.textContent = pictures[index].alt;
-      if (pictures.length > 1) text.append(make("span", { textContent: `${index + 1} of ${pictures.length}` }));
+      const notes = [pictures.length > 1 && `${index + 1} of ${pictures.length}`, pictures[index].dataset.camera].filter(Boolean);
+      notes.forEach((note) => text.append(make("span", { textContent: note })));
     }
     function move(step) {
       const next = Math.min(pictures.length - 1, Math.max(0, current + step));

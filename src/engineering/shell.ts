@@ -16,7 +16,7 @@ export const board = (kind: "stage" | "case-stage") => `<div class="${kind}" ari
 
 type Page = { title: string; description: string; path: string; scene?: string; image?: string; css?: string; body: string; current?: "projects" | "cv"; bare?: boolean };
 
-export function page({ title, description, path: at, scene, image = "/engineering/share.jpg", css = style, body, current, bare }: Page) {
+export function page({ title, description, path: at, scene, image = "/share/engineering.jpg", css = style, body, current, bare }: Page) {
   const menu = [["/engineering#projects", "Projects", "projects"], ["/engineering#music", "Music", ""], ["/engineering/cv", "CV", "cv"], ["/engineering#contact", "Contact", ""]];
   const top = `<a class="skip" href="#main">Skip to content</a><header class="top"><a class="brand" href="/engineering">Edwin Aby</a><nav class="menu" aria-label="Main">${menu.map(([href, label, id]) => `<a class="key" href="${href}"${id && id === current ? ` aria-current="page"` : ""}>${label}</a>`).join("")}</nav><a class="key" href="/media" style="min-height:44px;font-size:16px;padding:0 16px">Media side ↗</a></header>`;
   const foot = `<footer><span>© ${new Date().getFullYear()} Edwin Aby</span><span data-weight hidden>This page took <b></b> to download.</span><a href="/media">See my photographs and films</a></footer>`;

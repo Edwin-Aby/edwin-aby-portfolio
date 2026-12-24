@@ -31,7 +31,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const tall = shots.filter((shot) => shot.ratio < 1), wide = shots.filter((shot) => shot.ratio >= 1);
 
   return page({
-    title: `${project.title} - Edwin Aby`, description: project.line, path: `/engineering/${slug}`, scene: project.scene, image: project.cover?.src, current: "projects",
+    title: `${project.title} - Edwin Aby`, description: project.line, path: `/engineering/${slug}`, scene: project.scene, image: `/share/${slug}.jpg`, current: "projects",
     body: `<main id="main" class="case">${board("case-stage")}<div class="case-top"><a class="back" href="/engineering#projects">← All projects</a><h1>${t(project.title)}</h1><p class="line">${t(project.line)}</p><p class="meta">${t([project.made, project.date].filter(Boolean).join(", "))}<br>${t(project.stack.join(", "))}</p><div class="keys">${project.links.map((link, order) => `<a class="key${order ? "" : " main"}" href="${link.href}" ${out}${link.href === game.href ? " data-game" : ""}>${t(link.label)} ↗</a>`).join("")}</div></div>
 ${demoOf(slug)}
 <div class="steps">${project.sections.map((section) => `<section><h2>${t(section.title)}</h2><p>${t(section.text)}</p></section>`).join("")}</div>

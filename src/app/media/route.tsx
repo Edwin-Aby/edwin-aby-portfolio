@@ -99,7 +99,7 @@ function Strip() {
       <div className="strip-stage">
         <header className="strip-head">
           <h2 id="strip-title">Start <i>with these.</i></h2>
-          <a className="arrow-link" href="/media/work">See all work <ArrowUpRight size={18} aria-hidden="true" /></a>
+          <a className="arrow-link" href="/media/work?filter=all">See all work <ArrowUpRight size={18} aria-hidden="true" /></a>
         </header>
         <div className="strip-viewport">
           <ul className="strip-track">

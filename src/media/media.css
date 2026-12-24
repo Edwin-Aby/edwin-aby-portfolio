@@ -697,7 +697,8 @@ img.fill{position:absolute;inset:0;width:100%;height:100%;max-width:none;color:t
 [aria-expanded=true] .when-open,[data-on] .when-open{display:block}
 
 /* Work: ?filter=cars shows one kind, set before the page is drawn */
-html[data-filter=spaces] .chapter:not([data-chapter=spaces]),html[data-filter=portraits] .chapter:not([data-chapter=portraits]),html[data-filter=events] .chapter:not([data-chapter=events]),html[data-filter=films] .chapter:not([data-chapter=films]),html[data-filter=cars] .chapter:not([data-chapter=cars]),html[data-filter=nature] .chapter:not([data-chapter=nature]){display:none}
+.chapter[data-chapter=best]{display:none}html[data-filter=best] .chapter[data-chapter=best]{display:block}
+html[data-filter=best] .chapter:not([data-chapter=best]),html[data-filter=spaces] .chapter:not([data-chapter=spaces]),html[data-filter=portraits] .chapter:not([data-chapter=portraits]),html[data-filter=events] .chapter:not([data-chapter=events]),html[data-filter=films] .chapter:not([data-chapter=films]),html[data-filter=cars] .chapter:not([data-chapter=cars]),html[data-filter=nature] .chapter:not([data-chapter=nature]){display:none}
 html:not(.js) .work-filters{display:none}
 
 /* Without scripts the menu is simply there */

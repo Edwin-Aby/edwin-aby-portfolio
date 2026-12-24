@@ -1,6 +1,7 @@
+import camera from "./camera.json";
 import { chapters, type Card, type ChapterId } from "./cards";
 
-export type Photo = { src: string; alt: string; /** Width divided by height. */ ratio: number };
+export type Photo = { src: string; alt: string; /** Width divided by height. */ ratio: number; /** Camera, then its settings, read from the original file. */ camera?: string[] };
 export type WorkItem = {
   slug: string;
   title: string;
@@ -34,7 +35,10 @@ export function toCard(item: WorkItem): Card {
 
 /** A photo series: public/photos/<slug>/01.jpg, 02.jpg and so on, listed here in the same order. The first is the cover. */
 function series(slug: string, photos: [ratio: number, alt: string, number?: number][]): Pick<WorkItem, "slug" | "ratio" | "alt" | "photos"> {
-  return { slug, ratio: photos[0][0], alt: photos[0][1], photos: photos.map(([ratio, alt, number], index) => ({ ratio, alt, src: `/photos/${slug}/${String(number ?? index + 1).padStart(2, "0")}.jpg` })) };
+  return { slug, ratio: photos[0][0], alt: photos[0][1], photos: photos.map(([ratio, alt, number], index) => {
+    const name = `${slug}/${String(number ?? index + 1).padStart(2, "0")}`;
+    return { ratio, alt, src: `/photos/${name}.jpg`, camera: (camera as Record<string, string[]>)[name] };
+  }) };
 }
 
 const TALL = 9 / 16;
@@ -219,3 +223,6 @@ const list: WorkItem[] = [
 
 // Kept in the order of the chapters, whatever order the list is written in.
 export const work = chapters.flatMap((chapter) => list.filter((item) => item.chapter === chapter.id));
+
+/** The twelve pieces the Work page opens on, in this order. */
+export const best = ["courtyard-house", "waterside-house", "kitchens-and-wardrobes", "quiet-villa", "bridal-portraits", "hard-light", "showroom-interiors", "stage-dance", "light-painted-car", "morning-fog", "by-the-sea", "the-new-team"].map((slug) => work.find((item) => item.slug === slug)!);
