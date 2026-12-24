@@ -17,11 +17,11 @@ function ServicesPage() {
       </Reveal>
       <ul className="offers">
         {services.map((service) => {
-          const example = work.find((item) => item.slug === service.example)!;
+          const example = work.find((item) => item.slug === service.example)!, photo = service.photo ? example.photos![service.photo - 1] : { src: toCard(example).cover, alt: example.alt };
           return (
             <li key={service.title} className="offer">
               <a data-morph-link="" className="offer-example" href={`/media/work/${example.slug}`}>
-                <span className="offer-image" data-morph=""><Photo src={toCard(example).cover} alt={example.alt} sizes="(max-width: 640px) 86vw, 30vw" /></span>
+                <span className="offer-image" data-morph=""><Photo src={photo.src} alt={photo.alt} sizes="(max-width: 640px) 86vw, 30vw" /></span>
                 <span>{example.duration ? "Watch" : "See"} {example.title}</span>
               </a>
               <div>
