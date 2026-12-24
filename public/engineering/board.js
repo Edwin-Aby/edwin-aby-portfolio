@@ -2,7 +2,7 @@
 // Sections name a scene with data-scene; the keys rise into that picture as the section arrives.
 (() => {
 const canvas = document.querySelector("#board"), N = 24, CELLS = N * N;
-const gl = canvas && canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" });
+let gl;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const small = matchMedia("(max-width: 899px)");
 const at = (x, z) => z * N + x;
@@ -82,9 +82,9 @@ function hiss(cut, length, volume, when) {
   s.buffer = noise; f.type = "highpass"; f.frequency.value = cut; g.gain.setValueAtTime(volume, when); g.gain.exponentialRampToValueAtTime(.0001, when + length);
   s.connect(f).connect(g).connect(audio.destination); s.start(when); s.stop(when + length);
 }
-const SCALE = [0, 2, 4, 5, 7, 9, 11, 12]; // C major, one octave
-const note = (k, when) => { const f = 261.63 * 2 ** (SCALE[k] / 12); tone("triangle", f, f, .55, .22, when); tone("sine", f * 2, f * 2, .3, .06, when); };
-const voices = [(t) => tone("sine", 150, 44, .28, .8, t), (t) => { hiss(1400, .16, .3, t); tone("triangle", 210, 140, .1, .25, t); }, (t) => hiss(7500, .05, .13, t), (t) => note(step % 8 === 3 ? 2 : 4, t)];
+const SCALE = [0, 2, 4, 5, 7, 9, 11, 12]; // C major, one octave, for keys pressed on the board
+const note = (semitone, when) => { const f = 261.63 * 2 ** (semitone / 12); tone("triangle", f, f, .55, .22, when); tone("sine", f * 2, f * 2, .3, .06, when); };
+const voices = [(t) => tone("sine", 150, 44, .28, .8, t), (t) => { hiss(1400, .16, .3, t); tone("triangle", 210, 140, .1, .25, t); }, (t) => hiss(7500, .05, .13, t), (t) => note(step % 8 === 3 ? 4 : 7, t)];
 function sequencer() {
   const s = blank();
   beat.forEach((row, r) => row.forEach((on, k) => block(s, k * 3, 1 + r * 6, 2, 4, on ? (r === 3 ? AMBER : BLUE) : GREY, (on ? 1.5 : .8) + (playing && step === k ? (on ? 1.3 : .35) : 0))));
@@ -197,9 +197,12 @@ const splash = (x, z) => { if (!calm) { ripples.push({ x, z, t: 0 }); wake(); } 
 const show = (name) => { if (name !== scene || name === "word") { scene = name; faceFront(); wake(); } };
 const faceFront = () => { push = 0; if (calm) turn = [0, 0]; else { turn[0] = Math.atan2(Math.sin(turn[0]), Math.cos(turn[0])); going = Boolean(turn[0] || turn[1]); } };
 
+// The page makes room for the board at once, but the words are painted before the graphics start up.
 sequencer();
-if (gl && setup()) {
-  document.documentElement.classList.add("has-board");
+if (canvas && window.WebGL2RenderingContext) { document.documentElement.classList.add("has-board"); requestAnimationFrame(() => setTimeout(start)); }
+function start() {
+  gl = canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" });
+  if (!gl || !setup()) { program = null; document.documentElement.classList.remove("has-board"); return; }
   new ResizeObserver(resize).observe(canvas); resize(); wake();
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; wake(); }).observe(canvas);
   document.addEventListener("visibilitychange", () => { if (document.hidden && playing) toggleBeat(); wake(); });
@@ -231,7 +234,7 @@ if (gl && setup()) {
     wakeAudio();
     const [x, z] = cell, row = Math.floor((z - 1) / 6), k = Math.floor(x / 3);
     if (scene === "beat" && row >= 0 && row < 4) { beat[row][k] ^= 1; if (beat[row][k]) voices[row](audio.currentTime); sequencer(); }
-    else { note(k, audio.currentTime); splash(x, z); }
+    else { note(SCALE[k], audio.currentTime); splash(x, z); }
   });
 }
 
@@ -243,12 +246,26 @@ if (sections.length) {
 }
 document.querySelectorAll("[data-beat]").forEach((b) => b.addEventListener("click", toggleBeat));
 // A mouse plays on the way down, like a real key. Touch waits for the tap: iPhones allow sound only then, and a scroll must not play.
+const piano = document.querySelector(".piano"), notes = {};
 document.querySelectorAll("[data-note]").forEach((b, i) => {
-  const hit = () => { wakeAudio(); note(i, audio.currentTime); splash(i * 3 + 1, 21); };
+  const hit = () => { wakeAudio(); note(i, audio.currentTime); splash(Math.round(i * 1.75) + 1, 21); };
+  notes[b.dataset.note] = { b, hit };
   let played = false;
   b.addEventListener("pointerdown", (e) => { played = e.pointerType === "mouse"; if (played) hit(); });
   b.addEventListener("click", () => { if (!played) hit(); played = false; });
 });
+// On a computer the letter keys play it too, while the piano is on screen and nobody is typing in a field.
+if (piano) {
+  addEventListener("keydown", (e) => {
+    const key = notes[e.key.toUpperCase()];
+    if (!key || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input,textarea,select,dialog")) return;
+    const box = piano.getBoundingClientRect(); if (box.bottom < 0 || box.top > innerHeight) return;
+    key.hit(); key.b.classList.add("down");
+  });
+  const lift = (key) => key && key.b.classList.remove("down");
+  addEventListener("keyup", (e) => lift(notes[e.key.toUpperCase()]));
+  addEventListener("blur", () => Object.values(notes).forEach(lift));
+}
 document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; } catch { b.textContent = b.dataset.copy; } }));
 document.querySelectorAll("[data-say]").forEach((form) => {
   const field = form.querySelector("input"), hint = form.querySelector("output"), first = form.closest("section");

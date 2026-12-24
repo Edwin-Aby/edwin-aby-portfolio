@@ -278,9 +278,14 @@
     function start() {
       signs.forEach((sign) => removeEventListener(sign, start));
       section.dataset.started = "";
-      $("source[data-later]", print)?.remove(); // upright phones: now fetch the whole opening photograph
+      const later = $("source[data-later]", print);
+      later.srcset = later.dataset.later; // upright phones: now fetch the sides of the opening photograph; its middle stays the sharp file
       const full = $(".print-full", print);
       full.decode().catch(() => {}).then(() => { full.dataset.ready = ""; });
+      // The loupe holds every picture a second time. It is only seen at the end of the zoom, so it waits for a quiet moment.
+      if (window.requestIdleCallback) requestIdleCallback(buildLoupe, { timeout: 900 }); else setTimeout(buildLoupe, 300);
+    }
+    function buildLoupe() {
       lens = make("div", { className: "loupe" });
       inside = make("div", { className: "loupe-sheet" });
       copies = frames.map((frame) => {
@@ -292,6 +297,7 @@
       lens.append(inside);
       plane.append(lens);
       measure();
+      if (settled) { sharpen(...eye.value); update(); }
     }
 
     area.addEventListener("pointermove", (event) => {

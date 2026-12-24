@@ -64,11 +64,12 @@ function ContactSheet() {
         <div className="sheet-print">
           <div className="sheet-print-settle">
             <picture>
-              <source media={upright} srcSet={blank} data-later="" />
+              <source media={upright} srcSet={blank} data-later={resized(raft, 828)} />
               <img className="print-full" src={resized(raft, 1920)} srcSet={srcSet(raft)} sizes={raftSizes} alt={raftAlt} fetchPriority="high" />
             </picture>
             <picture>
               <source media={wider} srcSet={blank} />
+              <source type="image/avif" srcSet="/media/raft-phone.avif" />
               <img className="print-phone" src="/media/raft-phone.webp" alt="" fetchPriority="high" />
             </picture>
           </div>
@@ -137,7 +138,7 @@ export function GET() {
     title: "Edwin Aby - Photography and film",
     path: "/media",
     head: <>
-      <link rel="preload" as="image" href="/media/raft-phone.webp" media={upright} fetchPriority="high" />
+      <link rel="preload" as="image" type="image/avif" href="/media/raft-phone.avif" media={upright} fetchPriority="high" />
       <link rel="preload" as="image" imageSrcSet={srcSet(raft)} imageSizes={raftSizes} media={wider} fetchPriority="high" />
     </>,
     children: <>

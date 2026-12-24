@@ -1,6 +1,6 @@
 /** All the styling for the engineering half, sent inside each page so there is nothing else to wait for. */
 export const style = `
-@font-face{font-family:A;src:url(/engineering/fonts/atkinson.woff2)format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:A;src:url(/engineering/fonts/atkinson-2.woff2)format("woff2");font-weight:400 800;font-display:swap}
 @view-transition{navigation:auto}
 :root{--g:#dfe3e6;--key:#f5f7f8;--ink:#12161b;--soft:#434b54;--blue:#1b46b8;--line:#b4bbc1;--pad:clamp(20px,5vw,76px);--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
 *{box-sizing:border-box;margin:0}
@@ -42,8 +42,12 @@ header.top>*{pointer-events:auto}
 .meta{color:var(--soft);font-size:17px!important}
 .scenes .keys{margin-top:30px}
 .scenes .big{margin:0;font-weight:780;font-size:clamp(96px,12vw,200px);line-height:.8;letter-spacing:-.06em}
-.piano{display:flex;gap:6px;margin-top:24px}
-.piano button{width:clamp(34px,3.2vw,50px);height:108px;padding:0 0 10px;align-items:flex-end;font-size:16px}
+.piano{--w:clamp(38px,3.4vw,54px);position:relative;display:flex;gap:6px;width:max-content;max-width:100%;margin-top:24px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.piano button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;width:var(--w);height:140px;min-height:0;padding:0 0 10px;font-size:16px;line-height:1.1}
+.piano .sharp{position:absolute;z-index:1;top:0;left:calc((100% + 6px)/8*var(--at) - 3px);width:62%;width:calc(var(--w)*.64);height:84px;padding-bottom:8px;border-radius:0 0 7px 7px;background:var(--ink);color:#fff;box-shadow:0 4px 0 #000;transform:translateX(-50%)}
+.piano .down{background:var(--blue);color:#fff;box-shadow:0 1px 0 #0b2a78;translate:0 3px}
+.piano kbd{display:none;font:560 13px A,Arial,sans-serif;opacity:.72}
+.typed{display:none}@media(hover:hover) and (pointer:fine){.piano kbd{display:block}.typed{display:inline}}
 
 .say{margin-top:30px;width:100%;max-width:340px}.say label{display:block;font-weight:620;font-size:17px}
 .say input{width:100%;min-height:52px;margin-top:8px;padding:0 16px;border:2px solid #7b858e;border-radius:9px;background:var(--key);color:var(--ink);font:650 20px A,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
@@ -128,7 +132,7 @@ dialog form{position:absolute;z-index:1;top:14px;left:14px}
   .scenes>section:first-child{min-height:62svh;padding-top:4px}
   .scenes h1{font-size:min(10.6vw,60px)}.scenes h2{font-size:min(10.6vw,58px)}
   .scenes p{margin-top:12px;font-size:17.5px;line-height:1.5}.scenes .keys{margin-top:20px}
-  .piano{width:100%}.piano button{flex:1;width:auto;height:84px;padding:0 0 8px}
+  .piano{--w:calc((100vw - 2*20px - 42px)/8);width:100%}.piano button{height:112px;padding:0 0 8px}.piano button:not(.sharp){flex:1;width:auto}.piano .sharp{height:66px}
   .rows>*{grid-template-columns:1fr}
   footer{padding-bottom:104px;flex-direction:column;align-items:flex-start;gap:2px}
   .case-top{min-height:0;padding:0 0 44px}

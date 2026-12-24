@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 /* The front page: one name, two doors. Each half of the name is set in the type of the side it opens. */
 const css = `
-@font-face{font-family:A;src:url(/engineering/fonts/atkinson.woff2)format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:A;src:url(/engineering/fonts/atkinson-2.woff2)format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:B;src:url(/engineering/fonts/bodoni-edwin.woff2)format("woff2");font-display:swap}
 @view-transition{navigation:auto}
 *{box-sizing:border-box;margin:0}
@@ -45,6 +45,6 @@ export function GET() {
     title: "Edwin Aby - Media and engineering",
     description: "Edwin Aby makes photographs and films, and builds AI agents, Android apps and web apps.",
     path: "/", image: "/share/edwin-aby.jpg", css, bare: true, scene: "wave",
-    body: `<main><h1 class="sr">Edwin Aby</h1><a class="m" href="/media"><img src="${photo(828)}" srcset="${[640, 828, 1200, 1920].map((width) => `${photo(width)} ${width}w`).join(",")}" sizes="(max-width:767px) 48vh,60vw" alt="" fetchpriority="high"><b aria-hidden="true">Edwin</b><span class="l"><strong>Media <i aria-hidden="true">↗</i></strong>Photographs, films and editing</span></a><a class="e" href="/engineering"><canvas id="board" aria-hidden="true"></canvas><b aria-hidden="true">Aby</b><span class="l"><strong>Engineering <i aria-hidden="true">↗</i></strong>AI agents, Android and web apps</span></a></main>`,
+    body: `<main><h1 class="sr">Edwin Aby</h1><a class="m" href="/media"><img src="${photo(828)}" srcset="${[640, 828, 1200, 1920].map((width) => `${photo(width)} ${width}w`).join(",")}" sizes="(max-width:767px) 36vh,60vw" alt="" fetchpriority="high"><b aria-hidden="true">Edwin</b><span class="l"><strong>Media <i aria-hidden="true">↗</i></strong>Photographs, films and editing</span></a><a class="e" href="/engineering"><canvas id="board" aria-hidden="true"></canvas><b aria-hidden="true">Aby</b><span class="l"><strong>Engineering <i aria-hidden="true">↗</i></strong>AI agents, Android and web apps</span></a></main>`,
   });
 }
