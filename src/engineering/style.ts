@@ -45,6 +45,12 @@ header.top>*{pointer-events:auto}
 .piano{display:flex;gap:6px;margin-top:24px}
 .piano button{width:clamp(34px,3.2vw,50px);height:108px;padding:0 0 10px;align-items:flex-end;font-size:16px}
 
+.say{margin-top:30px;width:100%;max-width:340px}.say label{display:block;font-weight:620;font-size:17px}
+.say input{width:100%;min-height:52px;margin-top:8px;padding:0 16px;border:2px solid #7b858e;border-radius:9px;background:var(--key);color:var(--ink);font:650 20px A,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.say input::placeholder{color:#5a636c;font-weight:450;letter-spacing:0;text-transform:none}
+.say output{display:block;font-size:17px;color:var(--soft)}
+html:not(.has-board) .say{display:none}
+
 /* Plain sections after the board */
 .plain{position:relative;z-index:2;background:var(--ink);color:#eef1f3;padding:clamp(72px,9vw,140px) var(--pad)}
 .plain h2{font-size:clamp(38px,4.6vw,74px)}
@@ -85,7 +91,9 @@ footer b{color:#fff}
 .demo .keys{margin-top:16px;gap:14px 10px}.demo .key{min-height:44px;padding:0 14px;font-size:16px;font-weight:560;box-shadow:0 4px 0 #8c959d}
 .demo output{display:block;min-height:190px;margin-top:26px;padding-top:20px;border-top:1px solid #3a424b}
 .demo strong{display:block;margin-bottom:12px;font-size:clamp(22px,2vw,29px);line-height:1.2;letter-spacing:-.02em}.demo .no{color:#ffb84a}
-.demo span{display:flex;justify-content:space-between;gap:20px;padding:7px 0}.demo i{font-style:normal;color:#c5ccd2}.demo span b{text-align:right}
+.demo output span{display:flex;justify-content:space-between;gap:20px;padding:7px 0}.demo i{font-style:normal;color:#c5ccd2}.demo output b{text-align:right}
+.demo .pick{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding:8px 0;border-bottom:1px solid #3a424b;font-weight:450}
+.demo .pick b{display:block;font-weight:620}.demo select{min-height:46px;max-width:52%;padding:0 10px;border:2px solid #77818b;border-radius:9px;background:#1c222a;color:#fff;font:500 17px A,Arial,sans-serif}
 .demo+.steps{border-top:0}
 html:not(.js) .demo{display:none}
 
@@ -136,7 +144,7 @@ dialog form{position:absolute;z-index:1;top:14px;left:14px}
 @media(max-height:480px) and (orientation:landscape){.stage{display:none}.has-board .scenes>section{min-height:0;width:auto;padding:26px 0 40px;scroll-margin-top:0}.has-board .scenes>section:first-child{padding-top:78px}.case-stage{height:70svh}}
 html:not(.has-board) :is(.stage,.case-stage){display:none}
 html:not(.has-board) .case-top{padding-top:96px}
-html:not(.js) :is([data-beat],[data-copy],.piano){display:none}
+html:not(.js) :is([data-beat],[data-share],[data-copy],.piano){display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}@view-transition{navigation:none}}
 @page{size:A4;margin:13mm 15mm}
 @media print{

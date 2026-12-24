@@ -34,8 +34,34 @@ const scenes = {
   hello: picture((s) => { draw(s, DIGIT.H, 2, 5, 2, 1.9); draw(s, DIGIT.I.replaceAll("#", "o"), 15, 5, 2, 1.9); }),
 };
 
+/* ---------- words ---------- */
+// Each letter is seven keys tall: its name, then one two-digit hex number per column, top key first.
+const LETTERS = Object.fromEntries("A7e09097e B7f494936 C3e414141 D7f41413e E7f494941 F7f090901 G3e414979 H7f08087f I417f41 J2040413f K7f081463 L7f404040 M7f020c027f N7f06187f O3e41413e P7f090906 Q3e41215e R7f091966 S46494931 T01017f0101 U3f40403f V0f3040300f W7f2018207f X77080877 Y0304780403 Z61594543 03e49453e 1427f40 262514946 341494936 40f08087f 527454539 63e494930 701710907 836494936 90649493e".split(" ").map((s) => [s[0], s.slice(1).match(/../g).map((n) => parseInt(n, 16))]));
+LETTERS[" "] = [0, 0];
+const wide = (word) => [...word].reduce((sum, mark) => sum + LETTERS[mark].length + 1, -1);
+function spell(text) {
+  const lines = [];
+  for (let word of text.toUpperCase().split(/\s+/)) {
+    word = [...word].filter((mark) => LETTERS[mark]).join("");
+    while (word) {
+      const lastLine = lines.at(-1);
+      if (lastLine && wide(lastLine) + 4 + wide(word) <= N) { lines[lines.length - 1] = `${lastLine} ${word}`; break; }
+      let end = word.length; while (wide(word.slice(0, end)) > N) end--;
+      lines.push(word.slice(0, end)); word = word.slice(end).trim();
+    }
+  }
+  if (!lines.length) return null;
+  const shown = lines.slice(0, 3), size = shown.length === 1 && wide(shown[0]) * 2 <= N ? 2 : 1;
+  return picture((s) => shown.forEach((line, row) => {
+    let x = Math.floor((N - wide(line) * size) / 2); const z = Math.floor((N - (shown.length * 8 - 1) * size) / 2) + row * 8 * size;
+    for (const mark of line) { LETTERS[mark].forEach((column, i) => { for (let j = 0; j < 7; j++) if (column >> j & 1) block(s, x + i * size, z + j * size, size, size, row % 2 ? AMBER : BLUE, 1.9); }); x += (LETTERS[mark].length + 1) * size; }
+  }));
+}
+
 /* ---------- drum machine ---------- */
 const beat = [[1, 0, 0, 1, 1, 0, 0, 0], [0, 0, 1, 0, 0, 0, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 1, 0, 1, 0, 0]];
+const shared = /[?&]beat=([0-9a-f]{8})\b/.exec(location.search); // someone's own beat, two hex digits for each row
+if (shared) beat.forEach((row, r) => { const bits = parseInt(shared[1].slice(r * 2, r * 2 + 2), 16); row.forEach((_, k) => { row[k] = bits >> 7 - k & 1; }); });
 let audio, noise, playing = false, step = -1, timer, nextAt = 0;
 function wakeAudio() {
   if (!audio) {
@@ -79,7 +105,7 @@ function toggleBeat() {
 }
 
 /* ---------- drawing ---------- */
-let scene = document.body.dataset.scene || "wave", running = false, last = 0, clock = 0, ripples = [], hover = null, tilt = [0, 0], aim = [0, 0], view;
+let scene = document.body.dataset.scene || "wave", running = false, last = 0, clock = 0, ripples = [], hover = null, tilt = [0, 0], aim = [0, 0], view, turn = [0, 0], push = 0, grip = null, going = false;
 const now = new Float32Array(CELLS).fill(.5), speed = new Float32Array(CELLS), data = new Float32Array(CELLS * 4), shade = new Float32Array(CELLS * 3).map((_, i) => WHITE[i % 3]);
 let program, u = {};
 
@@ -114,11 +140,11 @@ function setup() {
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 function look() {
   const w = canvas.width, h = canvas.height, wide = canvas.dataset.place === "side" && !small.matches, flat = scene === "wave";
-  const yaw = (flat ? -.5 : -.3) + tilt[0] * .16, pitch = (flat ? .72 : .98) + tilt[1] * .1;
+  const yaw = (flat ? -.5 : -.3) + tilt[0] * .16 + turn[0], pitch = (flat ? .72 : .98) + tilt[1] * .1 + turn[1];
   const far = 46, f = [Math.sin(yaw) * -Math.cos(pitch), -Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)];
   const r = [Math.cos(yaw), 0, -Math.sin(yaw)], up = cross(r, f);
   // Fit the board to the free area: the right side on computers, the whole canvas otherwise.
-  const room = wide ? w * .58 : w, zoom = Math.min(room / 36, h / (flat ? 31 : 34)) * far;
+  const room = wide ? w * .58 : w, corner = 1 + .13 * Math.abs(Math.sin(turn[0])), zoom = Math.min(room / 36, h / (flat ? 31 : 34) / corner) * far; // a turned board shows its corners, so it steps back a little
   view = { e: f.map((k) => -k * far), f, r, up, sx: 2 * zoom / w, sy: 2 * zoom / h, ox: wide ? .39 : 0, oy: wide ? 0 : -.02 };
 }
 function cellAt(event) {
@@ -132,10 +158,17 @@ function cellAt(event) {
   return null;
 }
 function frame(time) {
+  // On a slow device, draw fewer pixels instead of fewer frames.
+  slow = time - last > 30 ? slow + 1 : Math.max(0, slow - 1); if (slow > 24 && sharp > .7) { sharp *= .75; slow = 0; resize(); }
   const dt = Math.min(.04, (time - last) / 1000 || .016); last = time; if (!calm) clock += dt;
   const goal = scenes[scene] || scenes.wave, wave = scene === "wave"; let busy = (wave || ripples.length) && !calm;
   ripples = ripples.filter((r) => (r.t += dt) < 1.6);
   tilt = tilt.map((k, i) => { const d = aim[i] - k; if (Math.abs(d) > .004) busy = true; return k + d * Math.min(1, dt * 5); });
+  // A turned board keeps a little of its speed when let go, and faces front again for the next picture.
+  if (!grip) {
+    if (going) { turn = turn.map((k) => k * Math.exp(-dt * 5)); if (Math.hypot(...turn) < .003) { turn = [0, 0]; going = false; } else busy = true; }
+    else if (Math.abs(push) > .02) { turn[0] += push * dt; push *= Math.exp(-dt * 2.6); busy = true; }
+  }
   for (let i = 0; i < CELLS; i++) {
     const x = i % N, z = i / N | 0; let h = goal.h[i], c = goal.c[i];
     if (wave) {
@@ -157,11 +190,12 @@ function frame(time) {
   running = busy && !document.hidden && onScreen;
   if (running) requestAnimationFrame(frame);
 }
-let onScreen = true;
+let onScreen = true, sharp = 1.5, slow = 0;
 function wake() { if (gl && program && !running && !document.hidden && onScreen) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
-function resize() { const d = Math.min(devicePixelRatio, 1.5), w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d); if (w && h && (w !== canvas.width || h !== canvas.height)) { canvas.width = w; canvas.height = h; wake(); } }
+function resize() { const d = Math.min(devicePixelRatio, sharp), w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d); if (w && h && (w !== canvas.width || h !== canvas.height)) { canvas.width = w; canvas.height = h; wake(); } }
 const splash = (x, z) => { if (!calm) { ripples.push({ x, z, t: 0 }); wake(); } };
-const show = (name) => { if (name !== scene) { scene = name; wake(); } };
+const show = (name) => { if (name !== scene || name === "word") { scene = name; faceFront(); wake(); } };
+const faceFront = () => { push = 0; if (calm) turn = [0, 0]; else { turn[0] = Math.atan2(Math.sin(turn[0]), Math.cos(turn[0])); going = Boolean(turn[0] || turn[1]); } };
 
 sequencer();
 if (gl && setup()) {
@@ -172,14 +206,28 @@ if (gl && setup()) {
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); program = null; running = false; });
   canvas.addEventListener("webglcontextrestored", () => { setup(); wake(); });
   addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType !== "mouse" || grip) return;
     if (!calm) aim = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1];
     const cell = e.target === canvas && view ? cellAt(e) : null; if (String(cell) !== String(hover)) hover = cell;
-    canvas.style.cursor = cell ? "pointer" : ""; wake();
+    canvas.style.cursor = cell ? "pointer" : canvas.closest("a") ? "" : "grab"; wake();
   }, { passive: true });
+  // Drag sideways to turn the board. On touch screens an up or down swipe still scrolls the page.
+  let dragged = false;
+  if (!canvas.closest("a")) {
+    canvas.addEventListener("pointerdown", (e) => { if (e.button) return; dragged = false; grip = { x: e.clientX, y: e.clientY, at: e.timeStamp }; going = false; push = 0; });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!grip) return;
+      const dx = e.clientX - grip.x, dy = e.clientY - grip.y;
+      if (!dragged) { if (Math.hypot(dx, dy) < 7) return; dragged = true; hover = null; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; }
+      const time = Math.max(8, e.timeStamp - grip.at) / 1000;
+      turn = [turn[0] + dx * .009, e.pointerType === "mouse" ? Math.max(-.45, Math.min(.4, turn[1] + dy * .005)) : turn[1]];
+      push = calm ? 0 : Math.max(-7, Math.min(7, dx * .009 / time)); grip = { x: e.clientX, y: e.clientY, at: e.timeStamp }; wake();
+    });
+    ["pointerup", "pointercancel"].forEach((type) => canvas.addEventListener(type, (e) => { if (grip && e.timeStamp - grip.at > 90) push = 0; grip = null; canvas.style.cursor = ""; wake(); }));
+  }
   canvas.addEventListener("click", (e) => {
+    if (dragged || canvas.closest("a")) return;
     const cell = cellAt(e); if (!cell) return;
-    if (canvas.closest("a")) return;
     wakeAudio();
     const [x, z] = cell, row = Math.floor((z - 1) / 6), k = Math.floor(x / 3);
     if (scene === "beat" && row >= 0 && row < 4) { beat[row][k] ^= 1; if (beat[row][k]) voices[row](audio.currentTime); sequencer(); }
@@ -202,6 +250,24 @@ document.querySelectorAll("[data-note]").forEach((b, i) => {
   b.addEventListener("click", () => { if (!played) hit(); played = false; });
 });
 document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; } catch { b.textContent = b.dataset.copy; } }));
+document.querySelectorAll("[data-say]").forEach((form) => {
+  const field = form.querySelector("input"), hint = form.querySelector("output"), first = form.closest("section");
+  const say = () => {
+    const typed = field.value.trim(), word = typed && spell(typed);
+    if (word) scenes.word = word;
+    first.dataset.scene = word ? "word" : "wave";
+    hint.textContent = typed && !word ? "The board knows A to Z and numbers." : "";
+    show(first.dataset.scene);
+  };
+  field.addEventListener("input", say);
+  form.addEventListener("submit", (e) => { e.preventDefault(); say(); field.blur(); });
+});
+document.querySelectorAll("[data-share]").forEach((b) => b.addEventListener("click", async () => {
+  const url = `${location.origin}/engineering?beat=${beat.map((row) => parseInt(row.join(""), 2).toString(16).padStart(2, "0")).join("")}#music`;
+  if (navigator.share && matchMedia("(hover: none)").matches) { navigator.share({ title: "A beat I made on Edwin Aby’s board", url }).catch(() => {}); return; }
+  try { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; } catch { b.textContent = url; }
+  setTimeout(() => { b.textContent = "Share my beat"; }, 2600);
+}));
 const stage = document.querySelector("dialog");
 if (stage) {
   document.querySelectorAll("[data-game]").forEach((a) => a.addEventListener("click", (e) => { if (!matchMedia("(hover: hover)").matches || e.ctrlKey || e.metaKey) return; e.preventDefault(); stage.querySelector("div").innerHTML = `<iframe src="${a.href}" title="T-Rex Runner" allow="autoplay; fullscreen"></iframe>`; stage.showModal(); stage.querySelector("iframe").focus(); }));

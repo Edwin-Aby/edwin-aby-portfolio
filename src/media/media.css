@@ -172,9 +172,16 @@ h1,h2,h1 *,h2 *,.ways-name,.project-next strong,.footer-cta,.footer-imprint,.str
 .strip-viewport{overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);scrollbar-width:none}
 .strip-viewport::-webkit-scrollbar{display:none}
 .strip--pinned .strip-viewport{overflow:clip}
-.strip-track{position:relative;display:flex;gap:clamp(18px,2vw,34px);align-items:center;width:max-content;margin:0;padding:10px var(--gutter);list-style:none}
+.strip-viewport{perspective:1300px;perspective-origin:50% 26px} /* seen from the height of the cord, so far prints stay on it */
+.strip-track{position:relative;display:flex;gap:clamp(22px,2.6vw,46px);align-items:flex-start;width:max-content;margin:0;padding:34px var(--gutter) 26px;list-style:none;transform-style:preserve-3d}
+/* The drying line: a cord across the top, a peg on each side of every print, and white borders like darkroom paper. */
+.strip-track:before{position:absolute;top:25px;right:-40vw;left:-40vw;height:2px;background:#8a867b;content:""}
+.strip-frame{transform-origin:50% -8px}
+.strip-print:before,.strip-print:after{position:absolute;z-index:2;top:-18px;left:14%;width:11px;height:34px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#c9a26b,#e6c795 45%,#a67f49);box-shadow:0 3px 5px rgba(0,0,0,.45);content:""}
+.strip-print:after{right:14%;left:auto}
+.strip-print{padding:clamp(7px,.7vw,12px);background:#efece3;box-shadow:0 18px 34px -14px rgba(0,0,0,.75)}
 .strip--pinned .strip-track{will-change:transform}
-.strip-frame{--h:clamp(340px,60svh,660px);position:relative;flex:none;scroll-snap-align:center}
+.strip-frame{--h:clamp(320px,55svh,620px);position:relative;flex:none;scroll-snap-align:center}
 .strip-frame{width:min(calc(var(--h)*var(--ratio)),82vw)}
 .strip-frame a{display:block;color:inherit}
 .strip-image{position:relative;display:block;aspect-ratio:var(--ratio);overflow:hidden;background:#1a1b19}

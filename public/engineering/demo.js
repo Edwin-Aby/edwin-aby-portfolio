@@ -15,6 +15,15 @@ function chit() {
   return `<strong>Waiting for a person to approve</strong>${rows([["Paid to the winner", rupees(pot - bid)], ["Each member’s share of the discount", rupees(share)], ["Each member pays this month", rupees(instalment - share)]])}`;
 }
 
+// ITC Recon Agent: credit is safe only up to the tax the supplier also reported.
+function match() {
+  let books = 0, safe = 0; const late = [], short = [];
+  form.querySelectorAll("select").forEach((s) => { const tax = +s.dataset.tax; books += tax; if (s.value === "same") safe += tax; else if (s.value === "less") { safe += tax / 2; short.push(s.dataset.name); } else late.push(s.dataset.name); });
+  const list = [["Tax in your own books", rupees(books)], ["At risk", rupees(books - safe)]];
+  if (late.length) list.push(["Not reported", late.join(", ")]); if (short.length) list.push(["Reported too low", short.join(", ")]);
+  return `<strong>${rupees(safe)} is safe to claim</strong>${rows(list)}<p>${late.length || short.length ? "The agent drafts a notice to each supplier with a problem. " : ""}Nothing is sent or claimed until a person approves.</p>`;
+}
+
 // DayFlow: the quick-add rules from the Android app.
 const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 const dayOf = (w) => w && w.length > 2 ? DAYS.findIndex((d) => d.startsWith(w)) : -1;
@@ -61,8 +70,8 @@ function price() {
   return `<strong>${rupees(amount)} is about ${unit(amount / 120, "lunch", "lunches")}</strong>${rows([["Cups of chai", about(amount / 15)], ["Auto rides", about(amount / 60)], ["Movie tickets", about(amount / 200)]])}`;
 }
 
-const run = () => { result.innerHTML = { chit, day, price }[form.dataset.demo](); };
-form.addEventListener("submit", (e) => e.preventDefault()); field.addEventListener("input", run);
+const run = () => { result.innerHTML = { chit, day, price, match }[form.dataset.demo](); };
+form.addEventListener("submit", (e) => e.preventDefault()); form.addEventListener("input", run);
 form.querySelectorAll("[data-example]").forEach((b) => b.addEventListener("click", () => { field.value = b.dataset.example; run(); }));
 run();
 })();

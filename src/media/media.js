@@ -333,7 +333,25 @@
     const frames = $$(".strip-frame", section), clips = frames.map((frame) => preview($(".strip-image", frame)));
     // With a mouse, scrolling the page pulls the strip through; otherwise it is an ordinary swipeable row.
     const desktop = media("(min-width: 900px) and (min-height: 560px) and (hover: hover) and (pointer: fine)");
-    let travel = 0, selected = 0, visible = false, centres = [], schedule;
+    let travel = 0, selected = 0, visible = false, centres = [], schedule, place = 0, calm;
+    // The prints hang in a shallow curve and swing a little when the line is pulled, then come to rest.
+    function hang([sway]) {
+      const half = viewport.clientWidth / 2;
+      frames.forEach((frame, index) => {
+        const side = Math.max(-1.4, Math.min(1.4, (centres[index] - place - half) / half));
+        const lag = sway * (0.75 + (index % 3) * 0.2) * Math.min(1, 280 / frame.offsetWidth); // wide prints are heavier and swing less
+        frame.style.transform = quiet.matches ? "" : `translateZ(${-16 * side * side}px) rotateY(${-9 * side}deg) rotateZ(${lag}deg) rotateX(${Math.abs(lag) * 0.9}deg)`;
+      });
+    }
+    const swing = spring(70, 5.5, 1, 0.02, [0], hang);
+    function pull(next) {
+      const moved = next - place;
+      place = next;
+      clearTimeout(calm);
+      calm = setTimeout(() => swing.to(0), 70);
+      hang(swing.value);
+      if (moved && !quiet.matches) swing.to(Math.max(-5, Math.min(5, moved * 0.12)));
+    }
     const play = () => clips.forEach((set, index) => set(index === selected && visible));
     function select(index) {
       if (index === selected) return;
@@ -352,6 +370,7 @@
       if (!travel) return;
       const offset = Math.min(travel, Math.max(0, -section.getBoundingClientRect().top));
       track.style.transform = `translateX(${-offset}px)`;
+      pull(offset);
       pick(offset, travel);
     }
     function measure() {
@@ -360,14 +379,15 @@
       travel = desktop.matches && !quiet.matches && distance > 0 ? distance : 0;
       section.classList.toggle("strip--pinned", Boolean(travel));
       section.style.height = travel ? `calc(100svh + ${travel}px)` : "";
-      if (!travel) track.style.transform = "";
+      if (!travel) { track.style.transform = ""; place = viewport.scrollLeft; }
+      hang(swing.value);
       schedule?.();
     }
     const observer = new ResizeObserver(measure);
     observer.observe(viewport); observer.observe(track); observer.observe(stage);
     desktop.addEventListener("change", measure);
     schedule = onScrollNear(section, follow);
-    viewport.addEventListener("scroll", () => { if (!travel) pick(viewport.scrollLeft, viewport.scrollWidth - viewport.clientWidth); }, { passive: true });
+    viewport.addEventListener("scroll", () => { if (!travel) { pull(viewport.scrollLeft); pick(viewport.scrollLeft, viewport.scrollWidth - viewport.clientWidth); } }, { passive: true });
     frames.forEach((frame, index) => {
       frame.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") select(index); });
       // Tabbing to a frame that is off to the side scrolls the page until the strip shows it.
