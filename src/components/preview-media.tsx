@@ -14,7 +14,7 @@ export function PreviewMedia({ poster, preview, alt, active, sizes }: { poster: 
   useEffect(() => {
     if (!active || reduce || !preview) return;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (connection?.saveData) return;
+    if (connection?.saveData || !window.matchMedia("(hover: hover)").matches) return; // phones keep the still picture
     // Wait for the pointer or scroll to settle so passing over a frame does not start a download.
     const timer = window.setTimeout(() => setWanted(true), 140);
     return () => window.clearTimeout(timer);

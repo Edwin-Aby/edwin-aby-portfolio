@@ -3,8 +3,7 @@ export const navigation = [
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
-  { href: "/experience", label: "Experience" },
-  { href: "/cv", label: "CV" },
+  { href: "/cv", label: "Experience & CV" },
 ] as const;
 
 export const contactNavigation = { href: "/contact", label: "Say Hello" } as const;

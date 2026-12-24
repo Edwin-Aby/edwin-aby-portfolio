@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { MorphLink } from "@/components/morph-link";
 import { Reveal } from "@/components/reveal";
 import { services } from "@/data/services";
-import { mediaFor, work } from "@/data/work";
+import { toCard, work } from "@/data/work";
 
 export const metadata: Metadata = { title: "Services", description: "Architecture, interior and commercial photography, walkthrough films, brand films, reels and video editing by Edwin Aby." };
 
@@ -22,7 +22,7 @@ export default function ServicesPage() {
           return (
             <li key={service.title} className="offer">
               <MorphLink className="offer-example" href={`/work/${example.slug}`}>
-                <span className="offer-image" data-morph><Image src={mediaFor(example).cover} alt={example.alt} fill sizes="(max-width: 640px) 86vw, 30vw" /></span>
+                <span className="offer-image" data-morph><Image src={toCard(example).cover} alt={example.alt} fill sizes="(max-width: 640px) 86vw, 30vw" /></span>
                 <span>{example.duration ? "Watch" : "See"} {example.title}</span>
               </MorphLink>
               <div>

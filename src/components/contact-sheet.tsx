@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type PointerEvent, type ReactNode } from "react";
 import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
-import { chapterOf, lengthOf, mediaFor, type WorkItem } from "@/data/work";
+import { chapterLabel, type Card } from "@/data/cards";
 
 type Cell = { x: number; y: number; w: number; h: number };
 type Sheet = { width: number; height: number; cells: Cell[]; radius: number; zoom: number };
@@ -44,7 +44,7 @@ function layOut(ratios: number[], width: number, height: number): Cell[] {
  * Home opens inside one photograph. Scrolling pulls the camera back until that photograph is a single
  * frame on a contact sheet of all the work, under red safelight. A loupe shows any frame in full colour.
  */
-export function ContactSheet({ items, start, children }: { items: WorkItem[]; start: string; children: ReactNode }) {
+export function ContactSheet({ items, start, children }: { items: Card[]; start: string; children: ReactNode }) {
   const startIndex = items.findIndex((item) => item.slug === start);
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -135,7 +135,7 @@ export function ContactSheet({ items, start, children }: { items: WorkItem[]; st
   const tour = settled && inView && touring && !held && !reduce;
   useEffect(() => {
     if (!tour) return;
-    const timer = window.setInterval(() => lookAt((active + 13) % items.length), 2800);
+    const timer = window.setInterval(() => lookAt((active + 7) % items.length), 2800);
     return () => window.clearInterval(timer);
   }, [tour, active, items.length, lookAt]);
 
@@ -145,11 +145,6 @@ export function ContactSheet({ items, start, children }: { items: WorkItem[]; st
     setHeld(true); goalX.set(x); goalY.set(y);
     const found = sheet.cells.findIndex((cell) => x >= cell.x && x <= cell.x + cell.w + GAP && y >= cell.y && y <= cell.y + cell.h + GAP);
     if (found >= 0) setActive(found);
-  }
-  // On touch screens the first tap brings the loupe over, the second opens the work.
-  function onClick(event: MouseEvent, index: number) {
-    if (!lastTouch.current || index === active) return;
-    event.preventDefault(); setHeld(true); lookAt(index);
   }
   function onFocus(event: FocusEvent<HTMLAnchorElement>, index: number) {
     if (!event.target.matches(":focus-visible") || lastTouch.current) return;
@@ -170,7 +165,7 @@ export function ContactSheet({ items, start, children }: { items: WorkItem[]; st
               {items.map((item, index) => (
                 <li key={item.slug} style={place(sheet?.cells[index])}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- small ready-made thumbnails, shown twice */}
-                  <Link href={`/work/${item.slug}`} prefetch={false} draggable={false} aria-label={`${item.title}, ${chapterOf(item).label}`} onClick={(event) => onClick(event, index)} onFocus={(event) => onFocus(event, index)}><img src={mediaFor(item).thumb} alt="" draggable={false} decoding="async" /></Link>
+                  <Link href={`/work/${item.slug}`} prefetch={false} draggable={false} aria-label={`${item.title}, ${chapterLabel(item.chapter)}`} onFocus={(event) => onFocus(event, index)}><img src={item.thumb} alt="" draggable={false} decoding="async" /></Link>
                 </li>
               ))}
             </ul>
@@ -192,12 +187,12 @@ export function ContactSheet({ items, start, children }: { items: WorkItem[]; st
             <motion.div className="loupe" style={{ x: loupeX, y: loupeY, scale: open, opacity: open, width: radius * 2, height: radius * 2 }}>
               <motion.div className="loupe-sheet" style={{ x: insideX, y: insideY, width: sheet.width * zoom, height: sheet.height * zoom }}>
                 {items.map((item, index) => {
-                  const cell = sheet.cells[index], preview = mediaFor(item).preview;
+                  const cell = sheet.cells[index];
                   return (
                     <span key={item.slug} style={{ left: cell.x * zoom, top: cell.y * zoom, width: cell.w * zoom, height: cell.h * zoom }}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={mediaFor(item).thumb} alt="" decoding="async" />
-                      {index === active && settled && inView && preview && !reduce && <LoupeClip src={preview} />}
+                      <img src={item.thumb} alt="" decoding="async" />
+                      {index === active && settled && inView && item.preview && !reduce && canHover() && <LoupeClip src={item.preview} />}
                     </span>
                   );
                 })}
@@ -209,7 +204,7 @@ export function ContactSheet({ items, start, children }: { items: WorkItem[]; st
         <div className="sheet-caption" data-visible={settled}>
           <Link href={`/work/${current.slug}`} tabIndex={settled ? 0 : -1}>
             <strong key={current.slug}>{current.title}</strong>
-            <span>{chapterOf(current).label}{lengthOf(current) ? `, ${lengthOf(current)}` : ""}</span>
+            <span>{chapterLabel(current.chapter)}{current.length ? `, ${current.length}` : ""}</span>
             <ArrowUpRight size={22} aria-hidden="true" />
           </Link>
           <button type="button" onClick={() => { setTouring(!touring); setHeld(false); }} tabIndex={settled ? 0 : -1} aria-label={touring ? "Stop the loupe moving by itself" : "Let the loupe move by itself"}>{touring ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}</button>
@@ -218,6 +213,9 @@ export function ContactSheet({ items, start, children }: { items: WorkItem[]; st
     </section>
   );
 }
+
+/** Phones and tablets skip the moving previews: they cost data and there is no pointer to ask for them. */
+const canHover = () => window.matchMedia("(hover: hover)").matches;
 
 /** Waits for the loupe to rest before downloading, so sweeping across the sheet stays light. */
 function LoupeClip({ src }: { src: string }) {

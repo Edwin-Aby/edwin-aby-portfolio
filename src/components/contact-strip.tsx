@@ -6,13 +6,13 @@ import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, us
 import { ArrowUpRight } from "lucide-react";
 import { MorphLink } from "@/components/morph-link";
 import { PreviewMedia } from "@/components/preview-media";
-import { chapterOf, mediaFor, type WorkItem } from "@/data/work";
+import { chapterLabel, type Card } from "@/data/cards";
 
 /**
  * The work as one strip of film. With a mouse, scrolling the page pulls the strip through;
  * on touch screens and with reduced motion it is an ordinary swipeable row.
  */
-export function ContactStrip({ items }: { items: WorkItem[] }) {
+export function ContactStrip({ items }: { items: Card[] }) {
   const section = useRef<HTMLElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
@@ -78,12 +78,12 @@ export function ContactStrip({ items }: { items: WorkItem[] }) {
                 <li key={item.slug} className="strip-frame" style={{ "--ratio": item.ratio } as CSSProperties} data-selected={on} onPointerEnter={(event) => { if (event.pointerType === "mouse") setSelected(index); }} onFocus={(event) => onFocus(event, index)}>
                   <MorphLink href={`/work/${item.slug}`} draggable={false}>
                     <span className="strip-print">
-                      <span className="strip-image" data-morph><PreviewMedia poster={mediaFor(item).cover} preview={mediaFor(item).preview} alt={item.alt} active={on && inView} sizes="(max-width: 899px) 70vw, 40vw" /></span>
+                      <span className="strip-image" data-morph><PreviewMedia poster={item.cover} preview={item.preview} alt={item.alt} active={on && inView} sizes="(max-width: 899px) 70vw, 40vw" /></span>
                       <svg className="pencil-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                         <path d="M60 2.5C28 .5 4 3 2.4 22c-1.3 20-1.2 45 .5 63 1 11 14 12.5 44 12.8 34 .4 49.5-1.5 50.7-14 1.6-20 1.4-46 .2-66C96.9 4.5 78 1.5 38 4.2" />
                       </svg>
                     </span>
-                    <span className="strip-caption"><strong>{item.title}</strong><span>{chapterOf(item).label}</span></span>
+                    <span className="strip-caption"><strong>{item.title}</strong><span>{chapterLabel(item.chapter)}</span></span>
                   </MorphLink>
                 </li>
               );

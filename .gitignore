@@ -12,7 +12,6 @@ public/films/*
 !public/films/posters/
 public/videos/*
 !public/videos/.gitkeep
-!public/videos/GOEXOTICO Reel_01 - Unvault Lab Final.mp4
 
 # Review notes that show or name videos not chosen for the site. This repo is public, so they stay on this PC.
 docs/video-inventory.csv
@@ -28,3 +27,8 @@ edwin_aby_portfolio_aistudio.html
 
 # Lists original file names, some with people's names.
 scripts/make-media.py
+
+# Working notes and old drafts that name clients and events.
+docs/content-inventory.md
+docs/scope-audit.md
+docs/pre-*/

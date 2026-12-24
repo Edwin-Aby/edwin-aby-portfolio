@@ -4,7 +4,8 @@
 body{font:400 17px/1.6 var(--sans);letter-spacing:0}
 .page-title{letter-spacing:-.04em;font-size:clamp(56px,10.5vw,144px)}
 .page-deck,.subpage .page-deck{max-width:46ch;font:400 clamp(19px,1.5vw,22px)/1.5 var(--sans);color:#d0cdc3;text-wrap:pretty}
-.nav-links{font:500 17px/1 var(--sans)}
+.nav-links{font-family:var(--sans);font-weight:500;line-height:1}
+@media(min-width:851px){.nav-links{font-size:17px}}
 .brand{font:700 16px/1 var(--sans);letter-spacing:.08em}
 .brand,.project-copy dd a{position:relative}
 .brand:before,.project-copy dd a:before{position:absolute;inset:-12px -6px;content:""} /* a full-size tap area without moving anything */
@@ -56,8 +57,6 @@ body{font:400 17px/1.6 var(--sans);letter-spacing:0}
 .experience-education-note>div+div>span{color:var(--quiet);font:400 17px/1.5 var(--sans)}
 
 /* Services */
-.services-intro{display:block}
-.services-intro p{max-width:58ch;color:#d0cdc3;font:400 19px/1.6 var(--sans)}
 
 /* Contact */
 .form-intro p,.contact-direct>p{color:#d0cdc3;font:400 17px/1.6 var(--sans)}

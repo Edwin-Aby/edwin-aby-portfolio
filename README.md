@@ -14,7 +14,7 @@ Open http://localhost:3000. Use `npm run typecheck` for TypeScript validation an
 ## Site map
 
 - `/` — cinematic home and entry points
-- `/work` — every film and photograph, sorted into seven chapters
+- `/work` — selected films and photographs, sorted into six kinds of work
 - `/services` — photography, moving image and editing services
 - `/about` — personal story, creative/technical practice, skills, interests and languages
 - `/experience` — grouped, expandable experience
@@ -23,24 +23,30 @@ Open http://localhost:3000. Use `npm run typecheck` for TypeScript validation an
 - `/films` — redirect to Work
 - `/work/[slug]` — optional project detail, gallery and click-to-play video
 
-## Add a video or photograph
+## Where the photographs and films are, and how to change them
 
-**Photographs.** Run `python scripts/make-photos.py SLUG first.jpg second.jpg ...` (needs Pillow). It writes `public/photos/SLUG/01.jpg` onwards and the thumbnail, without hidden camera or location data. Then add a `series(...)` entry to `src/data/work.ts` with each shape and an honest `alt`; the first photograph is the cover. Resized photos are kept for 31 days, so never reuse a published file number. To add to a series, run `python scripts/make-photos.py --from 13 SLUG extra.jpg ...` with the next unused number and paste the printed lines, which carry that number as a third value. To take a photo out, delete its line and file, and give the photos after it their own numbers.
+Everything on the Work page is listed in `src/data/work.ts`, in the order it appears. The pictures themselves are in `public/`:
 
-**Videos.**
+| What | Folder |
+|---|---|
+| Photographs | `public/photos/<series>/01.jpg`, `02.jpg`, … (01 is the cover) |
+| Films | `public/video/<name>-hd.mp4` (AV1, Full HD) and `<name>.mp4` (H.264, for older browsers) |
+| Film covers, small thumbnails, hover previews | `public/covers`, `public/thumbs`, `public/previews` |
 
-1. Put the original video in `public/videos/` (kept on this PC only) and add a line for it in `scripts/make-media.py`: slug, file name, cover time and preview start in seconds.
-2. Run `python scripts/make-media.py`. It makes the web copy, cover, thumbnail and silent five-second preview, all named after the slug. The script is kept off the public repo because it lists original file names.
-3. Add the work to `src/data/work.ts`: title, chapter, shape (`ratio`), running time, an honest description and an `alt`.
-4. `featured: true` shows it in the short strip on Home. When they are wider than the screen, scrolling pulls the strip sideways.
+**Take a photograph out.** Delete its line in `work.ts`. Give the photographs after it their own number as a third value, for example `[3 / 2, "What it shows.", 4]`.
 
-The seven chapters and the order of the Work page live in the same file. Descriptions state only what the film shows. Do not invent names, clients, credits, dates or results. Full videos never autoplay.
+**Add or replace photographs.** Run `python scripts/make-photos.py --from 7 SERIES new.jpg` with the next unused number, then paste the line it prints into that series. For a new series leave out `--from`. Resized photos are kept for 31 days, so never reuse a number that was already published.
+
+**Take a whole piece out.** Delete its entry in `work.ts`. Old links to it lead to the Work page.
+
+**Add a film.** Put the original in `public/videos/` (kept on this PC only), add a line for it in `scripts/make-media.py` (file, start, end, cover time, preview time) and run `python scripts/make-media.py`. Then add it to `work.ts`. The script is kept off the public repo because it lists original file names.
+
+`featured: true` shows a piece in the strip on Home. The kinds of work are in `src/data/cards.ts`. Describe only what the picture shows, and do not name clients, companies or events. Check with `npm run build`, then commit and push: the site updates by itself.
 
 ## Edit profile and CV content
 
 - `src/data/site.ts` contains shared brand/contact data and image paths.
 - `src/data/experience.ts` contains editable roles, group, year, skills, education, skills and language proficiency. Add dates, durations, locations and descriptions only when verified.
-- `docs/content-inventory.md` records what was supplied, conflicting title variants, and actual local media found.
 - `public/documents/edwin-aby-combined-cv.pdf` is printed from `/cv` in Chrome. Print it again (Save as PDF, no headers) after changing the CV data.
 
 Do not add a home address or birth details. The current email and WhatsApp contact were explicitly supplied by Edwin.

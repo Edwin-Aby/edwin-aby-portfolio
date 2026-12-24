@@ -21,4 +21,4 @@ for number, name in enumerate(files, first):
     print(f"  [{photo.width} / {photo.height}, \"\"{f', {number}' if first > 1 else ''}],")
     if number == 1:
         photo.thumbnail((420, 420), Image.LANCZOS)
-        photo.save(root / "video-thumbs" / f"{slug}.webp", quality=74)
+        photo.save(root / "thumbs" / f"{slug}.webp", quality=74)

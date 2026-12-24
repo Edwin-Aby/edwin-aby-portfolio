@@ -6,21 +6,12 @@ import { CopyEmail } from "@/components/copy-email";
 import { Reveal } from "@/components/reveal";
 import { WaysIn, type WayIn } from "@/components/ways-in";
 import { site } from "@/data/site";
-import { mediaFor, work } from "@/data/work";
+import { chapters } from "@/data/cards";
+import { toCard, work } from "@/data/work";
 
-const waysIn: WayIn[] = [
-  { name: "Frames", detail: "Photography, held still.", href: "/work?filter=photography", image: "/images/hero/raft.jpg", alt: "" },
-  { name: "Feelings", detail: "Teasers and short films.", href: "/work?filter=films", image: mediaFor(work.find((item) => item.slug === "ymi-office-bearers")!).cover, alt: "" },
-  { name: "Stories", detail: "A creative eye, a technical mind.", href: "/about", image: site.profilePortrait, alt: "" },
-];
-
-// People and places named in the work itself, each linked to a piece that shows them.
-const names = [
-  ["PSB Architects", "psb-architects-thrissur-exterior"], ["Valluvassery Builders", "kayaltheeram-valluvassery"], ["Concepts Design Studio", "concepts-maradu-house"],
-  ["GoExotic", "goexotic-unvault-lab-reel"], ["Unvault", "goexotic-design-challenge-1"], ["Acero", "acero-kitchens-wardrobes"], ["Ahanas", "ahanas-ranch-villa"],
-  ["Likhith & Elna Concepts", "skyline-legend-living"], ["Uplivo", "uplivo-portrait-reel"], ["YMI", "ymi-office-bearers"], ["Overdrive Racing", "overdrive-racing-team-film"],
-  ["Kerala Innovation Festival", "kerala-innovation-festival-2025"], ["MUNIC", "munic-2025"], ["Assisi MUN", "assisi-mun-2025"], ["SSET MUN", "ssetmun-photographs"], ["GLCE MUN", "glce-mun-2026"], ["IDEA MUN", "idea-mun-2026"],
-];
+// One row per kind of work, each with the cover of its first piece.
+const cards = work.map(toCard);
+const waysIn: WayIn[] = chapters.map((chapter) => ({ name: chapter.label, detail: chapter.intro, href: `/work?filter=${chapter.id}`, image: cards.find((item) => item.chapter === chapter.id)!.cover }));
 
 const person = {
   "@context": "https://schema.org", "@type": "Person", name: "Edwin Aby", url: site.url, jobTitle: ["Photographer", "Videographer", "Video editor"],
@@ -28,11 +19,11 @@ const person = {
 };
 
 // Wide frames spread between tall ones, with the opening photograph in the middle of the sheet.
-const opening = "raft-black-and-white";
-const wide = work.filter((item) => item.ratio > 1 && item.slug !== opening);
-const tall = work.filter((item) => item.ratio <= 1);
+const opening = "raft";
+const wide = cards.filter((item) => item.ratio > 1 && item.slug !== opening);
+const tall = cards.filter((item) => item.ratio <= 1);
 const mixed = wide.flatMap((item, index) => [...tall.slice(Math.round((index * tall.length) / wide.length), Math.round(((index + 1) * tall.length) / wide.length)), item]);
-mixed.splice(Math.round(mixed.length / 2), 0, work.find((item) => item.slug === opening)!);
+mixed.splice(Math.round(mixed.length / 2), 0, cards.find((item) => item.slug === opening)!);
 
 export default function Home() {
   return <>
@@ -45,13 +36,9 @@ export default function Home() {
           <Link className="arrow-link" href="#work">See the work <ArrowDown size={18} aria-hidden="true" /></Link>
         </div>
     </ContactSheet>
-    <ContactStrip items={work.filter((item) => item.featured)} />
-    <section className="names" aria-labelledby="names-title">
-      <h2 id="names-title">Names in <i>the frame.</i></h2>
-      <ul>{names.map(([name, slug]) => <li key={name}><Link href={`/work/${slug}`}>{name}</Link></li>)}</ul>
-    </section>
+    <ContactStrip items={work.filter((item) => item.featured).map(toCard)} />
     <section className="ways-section" aria-labelledby="ways-title">
-      <h2 id="ways-title">Three ways into a <i>story.</i></h2>
+      <h2 id="ways-title">What I <i>shoot.</i></h2>
       <WaysIn items={waysIn} />
     </section>
     <section className="practice" aria-labelledby="practice-title">
