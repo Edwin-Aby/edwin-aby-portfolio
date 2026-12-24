@@ -44,6 +44,7 @@ const nextConfig: NextConfig = {
     return [
       ...["work", "services", "about", "contact", "cv", "experience"].map((page) => ({ source: `/${page}/:rest*`, destination: `/media/${page}/:rest*`, permanent: true })),
       { source: "/films", destination: "/media/work", permanent: true },
+      { source: "/media/work/car-showroom", destination: "/media/work/showroom-office", permanent: true }, // a shorter edit of the same place
     ];
   },
   async headers() {
