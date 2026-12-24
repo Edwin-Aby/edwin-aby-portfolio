@@ -1,6 +1,6 @@
 # EDWIN ABY — Frames. Feelings. Stories.
 
-An original editorial photography and video portfolio built around Edwin’s visual practice and technical background. The identity is **Contact Sheet / Darkroom Red**: warm paper, ink, one safelight red, and a photographic index that connects still image, moving image and personal perspective.
+Edwin’s portfolio in two halves: photography and film at `/media`, engineering at `/engineering`. The identity is **Contact Sheet / Darkroom Red**: warm paper, ink, one safelight red, and a photographic index that connects still image, moving image and personal perspective.
 
 ## Run locally
 
@@ -13,15 +13,24 @@ Open http://localhost:3000. Use `npm run typecheck` for TypeScript validation an
 
 ## Site map
 
-- `/` — cinematic home and entry points
-- `/work` — selected films and photographs, sorted into six kinds of work
-- `/services` — photography, moving image and editing services
-- `/about` — personal story, creative/technical practice, skills, interests and languages
-- `/experience` — grouped, expandable experience
-- `/cv` — one-column CV with a PDF download
-- `/contact` — inquiry form that opens a reviewed email draft plus approved contact links
-- `/films` — redirect to Work
-- `/work/[slug]` — optional project detail, gallery and click-to-play video
+- `/` — front page with two doors, Media and Engineering
+- `/media` — photography and film home, with `/media/work`, `/media/work/[slug]`, `/media/services`, `/media/about`, `/media/experience`, `/media/cv` and `/media/contact`
+- `/engineering` — engineering home with the playable game and the project list, plus `/engineering/[slug]` for each project and `/engineering/cv`
+- Older addresses such as `/work` and `/contact` forward to their `/media` page (`next.config.ts`)
+
+## How the pages are made
+
+Every page is plain HTML written at build time by a route handler, with no React in the browser. That keeps the engineering home, 3D board included, at about 55 KB, and the media pages' script at about 9 KB.
+
+| Half | Pages | Look and behaviour |
+|---|---|---|
+| Media | `src/app/media` | `src/media` (`media.css`, `media.js`, shared parts) |
+| Engineering | `src/app/engineering` | `src/engineering/style.ts`, `public/engineering/board.js` (the 3D board, drum machine), `demo.js` (the three try-it demos) |
+| Front page | `src/app/route.ts` | in the same file |
+
+## Add or change an engineering project
+
+Everything on the engineering side is in `src/data/projects.ts`, in the order it appears. Copy an entry, change the text and links, and put its pictures in `public/engineering/<slug>/` (`cover.jpg` is the main one). Use only facts and numbers from the project itself. The engineering CV fills itself from the same file.
 
 ## Where the photographs and films are, and how to change them
 
@@ -32,6 +41,7 @@ Everything on the Work page is listed in `src/data/work.ts`, in the order it app
 | Photographs | `public/photos/<series>/01.jpg`, `02.jpg`, … (01 is the cover) |
 | Films | `public/video/<name>-hd.mp4` (AV1, Full HD) and `<name>.mp4` (H.264, for older browsers) |
 | Film covers, small thumbnails, hover previews | `public/covers`, `public/thumbs`, `public/previews` |
+| Tiny grey pictures for the red sheet on Home | `public/sheet`, made by `python scripts/make-sheet.py` after adding a film or series |
 
 **Take a photograph out.** Delete its line in `work.ts`. Give the photographs after it their own number as a third value, for example `[3 / 2, "What it shows.", 4]`.
 
@@ -47,12 +57,12 @@ Everything on the Work page is listed in `src/data/work.ts`, in the order it app
 
 - `src/data/site.ts` contains shared brand/contact data and image paths.
 - `src/data/experience.ts` contains editable roles, group, year, skills, education, skills and language proficiency. Add dates, durations, locations and descriptions only when verified.
-- `public/documents/edwin-aby-combined-cv.pdf` is printed from `/cv` in Chrome. Print it again (Save as PDF, no headers) after changing the CV data.
+- `public/documents/edwin-aby-combined-cv.pdf` is printed from `/media/cv` in Chrome, and `edwin-aby-engineering-cv.pdf` from `/engineering/cv`. Print them again (Save as PDF, no headers) after changing the CV data.
 
 Do not add a home address or birth details. The current email and WhatsApp contact were explicitly supplied by Edwin.
 
 ## Design, accessibility and hosting
 
-See [docs/design-system.md](docs/design-system.md) for the Contact Sheet / Darkroom Red tokens, typography and motion. The site uses Bodoni Moda for headlines and Atkinson Hyperlegible Next for reading text (both downloaded at build time and served from this site), Next Image and the existing Motion for React setup. Navigation is keyboard operable, galleries have keyboard controls, and reduced-motion preferences are respected. There is no paid CMS, analytics, media host, external font API or paid plugin.
+See [docs/design-system.md](docs/design-system.md) for the Contact Sheet / Darkroom Red tokens, typography and motion. The site uses Bodoni Moda for headlines and Atkinson Hyperlegible Next for reading text (small copies kept in `public/media/fonts` and `public/engineering/fonts`, both under the SIL Open Font License). Next resizes the photographs. Navigation is keyboard operable, galleries have keyboard controls, and reduced-motion preferences are respected. There is no paid CMS, analytics, media host, external font API or paid plugin.
 
-The app can run on a free Vercel Hobby deployment. Cloudflare Pages requires a compatible Next.js adapter. Provider limits can change; check current terms before deploying. No deployment has been made as part of this work.
+The app can run on a free Vercel Hobby deployment. Cloudflare Pages requires a compatible Next.js adapter. Provider limits can change; check current terms before deploying.

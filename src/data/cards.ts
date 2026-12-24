@@ -1,7 +1,7 @@
 // The small, public side of the work list. Browsers download this; the full list in work.ts stays on the server.
 export const chapters = [
   { id: "spaces", label: "Homes & Spaces", intro: "Houses, rooms and showrooms, and the light that moves through them." },
-  { id: "portraits", label: "Portraits", intro: "Brides, studio faces and people met on the street." },
+  { id: "portraits", label: "Portraits", intro: "Brides, studio faces, voices, and people met on the street." },
   { id: "events", label: "Events & Stage", intro: "Dance, live music, festivals and conferences." },
   { id: "films", label: "Short Films", intro: "Teasers and small stories with a build-up and a payoff." },
   { id: "cars", label: "Cars", intro: "New, old, and drawn in light." },

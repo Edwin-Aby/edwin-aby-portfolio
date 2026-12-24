@@ -15,7 +15,7 @@ const contentSecurityPolicy = [
   "font-src 'self'",
   `connect-src 'self'${dev ? " ws:" : ""}`,
   "object-src 'none'",
-  "frame-src 'none'",
+  "frame-src https://edwin-aby.github.io", // the T-Rex game, played inside the engineering page
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
@@ -39,8 +39,21 @@ const nextConfig: NextConfig = {
   // Fewer sizes means fewer resized copies of each photo, for the same reason.
   images: { minimumCacheTTL: 2678400, deviceSizes: [640, 828, 1200, 1920, 2400], imageSizes: [256, 384] },
   outputFileTracingRoot: path.resolve(process.cwd()),
+  // Before December 2026 the photographs and films lived at the top of the site.
+  async redirects() {
+    return [
+      ...["work", "services", "about", "contact", "cv", "experience"].map((page) => ({ source: `/${page}/:rest*`, destination: `/media/${page}/:rest*`, permanent: true })),
+      { source: "/films", destination: "/media/work", permanent: true },
+    ];
+  },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    // The media stylesheet and script are linked with ?v=<hash of the file>, and the fonts are fixed, so browsers may keep them.
+    const keep = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      { source: "/media/:file(media\\.css|media\\.js)", has: [{ type: "query", key: "v" }], headers: keep },
+      { source: "/media/fonts/:file", headers: keep },
+    ];
   },
 };
 export default nextConfig;

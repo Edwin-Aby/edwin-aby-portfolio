@@ -1,9 +1,7 @@
+/** The menu of the media half. The engineering half has its own in src/engineering/shell.ts. */
 export const navigation = [
-  { href: "/", label: "Home" },
-  { href: "/work", label: "Work" },
-  { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
-  { href: "/cv", label: "Experience & CV" },
-] as const;
-
-export const contactNavigation = { href: "/contact", label: "Say Hello" } as const;
+  { href: "/media/work", label: "Work" },
+  { href: "/media/services", label: "Services" },
+  { href: "/media/about", label: "About" },
+  { href: "/media/cv", label: "Experience & CV" },
+];

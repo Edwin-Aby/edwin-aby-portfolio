@@ -1,2 +1,0 @@
-import Image from "next/image";
-export function MediaSlot({label,image,poster,alt,className=""}:{label:string;image?:string;poster?:string;alt?:string;className?:string}){const src=image||poster;return <div className={`media-slot ${className}`}>{src?<Image src={src} alt={alt||label} fill sizes="(max-width: 760px) 100vw, 70vw" className="media-image"/>:<div className="slot-placeholder"><span className="slot-number">EA / MEDIA</span><span className="slot-title">{label}</span><span className="slot-caption">REPLACE WITH AN ORIGINAL IMAGE OR FILM STILL</span></div>}</div>}

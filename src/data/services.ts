@@ -6,5 +6,5 @@ export const services: ServiceItem[] = [
   { title: "Architecture films & walkthroughs", description: "Moving-image presentations that let viewers follow a space and its details over time.", for: "architects and real-estate developers", example: "courtyard-house" },
   { title: "Brand & promotional films", description: "Visual stories for a brand, product or place, planned to communicate a clear point of view.", for: "brands and independent businesses", example: "car-showroom" },
   { title: "Social reels & short-form content", description: "Vertical and short-form edits made for social channels and creator-led projects.", for: "businesses and content creators", example: "waterside-house" },
-  { title: "Video editing", description: "A considered edit that brings footage, pacing and sound into a coherent story.", for: "filmmakers, brands and creators", example: "behind-the-camera" },
+  { title: "Video editing", description: "A considered edit that brings footage, pacing and sound into a coherent story.", for: "filmmakers, brands and creators", example: "are-you-ready" },
 ];

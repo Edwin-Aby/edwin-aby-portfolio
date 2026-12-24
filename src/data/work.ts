@@ -46,10 +46,15 @@ const list: WorkItem[] = [
   { slug: "courtyard-house", title: "Courtyard House", chapter: "spaces", ratio: TALL, duration: "0:37", featured: true, description: "A walk through a large family house, from an open timber staircase to the kitchen, the living rooms and the wet stone driveway.", alt: "A woman walking down an open timber staircase in a bright house." },
   { slug: "waterside-house", title: "Waterside House", chapter: "spaces", ratio: TALL, duration: "0:17", featured: true, description: "A house with a steep gabled roof among palms, ending with its lit windows reflected in the water at dusk.", alt: "A gabled house lit from inside, reflected in still water at dusk." },
   { slug: "gabled-house", title: "Gabled House", chapter: "spaces", ratio: TALL, duration: "0:29", description: "A gabled house and its garden, plunge pool and double-height living room.", alt: "A woman sitting at the edge of a round stone pool in a garden." },
+  { slug: "timber-and-marble", title: "Timber and Marble", chapter: "spaces", ratio: TALL, duration: "0:28", description: "A house in warm timber and pale marble, from the lit shelves of the living room to the garden outside.", alt: "A long marble dining table under a timber balcony in a double-height room." },
   { slug: "quiet-villa", title: "Quiet Villa", chapter: "spaces", ratio: TALL, duration: "0:22", featured: true, description: "Still, unhurried frames of a villa interior: leather, green fabric, books and curved steps.", alt: "Curved stone steps leading to a staircase under pendant lights." },
   { slug: "apartment-living-room", title: "Apartment, Living Room", chapter: "spaces", ratio: TALL, duration: "0:30", description: "A slow morning in an apartment living room.", alt: "A woman in white opening the curtains of a living room." },
   { slug: "apartment-bedroom", title: "Apartment, Bedroom", chapter: "spaces", ratio: TALL, duration: "0:20", description: "The bedroom of the same apartment: soft daylight, linen and small rituals.", alt: "A bedroom with a wood panel wall and soft daylight." },
+  { slug: "kitchens-and-wardrobes", title: "Kitchens and Wardrobes", chapter: "spaces", ratio: TALL, duration: "0:35", featured: true, description: "A timber kitchen, a dark walk-in wardrobe and a pale country kitchen, seen as someone uses them.", alt: "A pale kitchen with a mint fridge and an orange pendant lamp over the table." },
+  { slug: "showroom-office", title: "Showroom, Behind the Glass", chapter: "spaces", ratio: TALL, duration: "0:18", description: "The meeting room and office of a car showroom, all timber and leather, with the cars on the other side of the glass.", alt: "A long timber meeting table with leather chairs under a square lamp." },
   { slug: "car-showroom", title: "Car Showroom, Film", chapter: "spaces", ratio: TALL, duration: "0:13", description: "Bonnets, mirrors and light panels: a short film of a car showroom.", alt: "Cars parked beneath bright ceiling panels in a showroom." },
+  { slug: "designer-on-ceilings", title: "The Designer on Ceilings", chapter: "spaces", ratio: TALL, duration: "0:15", description: "A designer explains how light and mirrors make a low showroom feel taller.", alt: "A designer in a white shirt standing among black cars under a glowing ceiling." },
+  { slug: "designer-on-walls", title: "The Designer on Walls", chapter: "spaces", ratio: TALL, duration: "0:47", description: "A designer explains how plain wall units were hidden without losing their cooling.", alt: "A designer in a white shirt leaning on a car, explaining the wall behind him." },
   { title: "Doors and Walls", chapter: "spaces", description: "Old doors, painted walls and tiled roofs along the streets of Fort Kochi.", ...series("doors-and-walls", [
     [1, "Two painted birds on a worn yellow wall, either side of an old wooden door.", 2],
     [3 / 2, "A red wall with a small white door and a dark green window.", 1],
@@ -98,6 +103,9 @@ const list: WorkItem[] = [
     [4 / 3, "A man with a camera in front of a bright yellow wall and an arched window."],
     [3 / 2, "A couple on a bench facing the sea while someone walks along the shore."],
   ]) },
+  { slug: "among-the-leaves", title: "Among the Leaves", chapter: "portraits", ratio: 1012 / 1920, duration: "0:40", description: "A psychologist in a blue dress talks about moving abroad, framed by deep green leaves.", alt: "A woman in a blue headscarf and dress speaking in front of bamboo leaves." },
+  { slug: "face-to-camera", title: "Face to Camera", chapter: "portraits", ratio: TALL, duration: "0:31", description: "One face, warm light and a quiet question about the conversation you have with yourself.", alt: "A woman with long dark hair speaking to the camera in warm side light." },
+  { slug: "graduation-robe", title: "The Graduation Robe", chapter: "portraits", ratio: WIDE, duration: "0:49", description: "White robes with woven borders, and the tradition behind them.", alt: "A graduate in a white robe and cap standing in a long corridor." },
 
   // Events & Stage
   { title: "Stage Dance", chapter: "events", featured: true, description: "Folk and classical dance under stage light: red silk, mirror work and ankle bells.", ...series("stage-dance", [
@@ -132,11 +140,20 @@ const list: WorkItem[] = [
     [3 / 2, "A woman in a dark red sari explaining with an open hand."],
     [3 / 2, "A student photographer lifting her camera."],
   ]) },
+  { slug: "conference-film", title: "A Conference in Full", chapter: "events", ratio: WIDE, duration: "2:44", description: "A student conference from the first speech to the last gavel, told by the people in the room.", alt: "A young man in a suit holding up a wooden gavel beside a laptop." },
+  { slug: "gavels-and-notes", title: "Gavels and Notes", chapter: "events", ratio: WIDE, duration: "1:11", description: "Speeches, raised hands and passed notes across a day of student debate.", alt: "Two students at a desk in front of a board of country names." },
+  { slug: "last-day", title: "The Last Day", chapter: "events", ratio: 3840 / 2140, duration: "0:58", description: "Looking back on a conference as it closes: debate, dancing and goodbyes.", alt: "Four men in white dancing together on a stage." },
+  { slug: "debate-camp", title: "Debate Camp", chapter: "events", ratio: TALL, duration: "0:44", description: "Learning to debate around one long table.", alt: "Students with name cards around a long wooden table." },
 
   // Short Films
   { slug: "the-new-team", title: "The New Team", chapter: "films", ratio: WIDE, duration: "0:59", featured: true, description: "A moody, widescreen introduction to a new team.", alt: "Sunglasses resting on a car bonnet in red light.", credits: [{ role: "A film by", name: "Edwin and Elvin" }] },
   { slug: "he-is-coming", title: "He Is Coming", chapter: "films", ratio: WIDE, duration: "0:37", description: "A newspaper, a phone call and a wait: a short teaser.", alt: "A bearded man on a sofa listening closely to a phone call." },
+  { slug: "we-are-coming", title: "We Are Coming", chapter: "films", ratio: 1080 / 1918, duration: "0:11", description: "Two figures, one set of headlights and a lot of smoke.", alt: "Two figures standing in front of a car with its headlights on, under the words We Are Coming." },
   { slug: "behind-the-camera", title: "Behind the Camera", chapter: "films", ratio: WIDE, duration: "1:09", description: "A short, voiced film about life behind the conference camera, dedicated to fellow photojournalists.", alt: "A photographer raising a camera to his eye." },
+  { slug: "racing-team", title: "The Racing Team", chapter: "films", ratio: WIDE, duration: "2:27", description: "Engineering students introduce the car they are building, part by part, in the workshop where they build it.", alt: "Students in pink and blue shirts working at lathes in a workshop." },
+  { slug: "are-you-ready", title: "Are You Ready?", chapter: "films", ratio: WIDE, duration: "0:40", description: "A loud, torn-paper teaser for a singing contest.", alt: "A singer in front of a tall, glittering screen." },
+  { slug: "two-delegates", title: "Two Delegates", chapter: "films", ratio: WIDE, duration: "0:19", description: "Two delegates, one World Cup argument.", alt: "A woman in a black suit staring straight ahead in front of a red curtain." },
+  { slug: "sparks", title: "Sparks", chapter: "films", ratio: 3 / 4, duration: "0:11", description: "Eleven fast seconds inside a welding workshop.", alt: "A man in a green shirt cutting metal in a spray of sparks." },
 
   // Cars
   { title: "Drawn in Light", chapter: "cars", featured: true, description: "A white SUV light-painted at night with a long exposure.", ...series("light-painted-car", [
